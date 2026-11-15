@@ -1,0 +1,18 @@
+{
+    "Showing": "Toont",
+    "to": "tot",
+    "of": "van",
+    "results": "resultaten",
+    "Pagination Navigation": "Paginanavigatie",
+    "Go to page :page": "Ga naar pagina :page",
+    "Hello!": "Hallo!",
+    "Regards,": "Groet,",
+    "Whoops!": "Oeps!",
+    "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\ninto your web browser:": "Werkt de knop \":actionText\" niet? Kopieer dan de link hieronder in je browser:",
+    "All rights reserved.": "Alle rechten voorbehouden.",
+    "Too Many Requests": "Te veel verzoeken",
+    "Not Found": "Niet gevonden",
+    "Forbidden": "Geen toegang",
+    "Page Expired": "Pagina verlopen",
+    "Server Error": "Serverfout"
+}

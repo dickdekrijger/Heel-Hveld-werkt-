@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../app/Enums/*.php';
+
+@plugin '@tailwindcss/forms';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Merkrood Heel Hardinxveld Werkt (#d20929) */
+    --color-brand-50: oklch(97.1% 0.014 20);
+    --color-brand-100: oklch(94.1% 0.031 20);
+    --color-brand-200: oklch(88.6% 0.066 21);
+    --color-brand-300: oklch(80.7% 0.116 23);
+    --color-brand-400: oklch(71% 0.17 25);
+    --color-brand-500: oklch(62.9% 0.213 26);
+    --color-brand-600: #d20929;
+    --color-brand-700: oklch(49.9% 0.192 27);
+    --color-brand-800: oklch(42.8% 0.157 27);
+    --color-brand-900: oklch(35% 0.12 27);
+    --color-brand-950: oklch(24.5% 0.083 26);
+
+    /* Warm neutraal */
+    --color-ink-50: oklch(98.8% 0.002 95);
+    --color-ink-100: oklch(96.2% 0.003 95);
+    --color-ink-200: oklch(91.9% 0.004 95);
+    --color-ink-300: oklch(86.2% 0.005 95);
+    --color-ink-400: oklch(70.6% 0.006 95);
+    --color-ink-500: oklch(56.6% 0.007 95);
+    --color-ink-600: oklch(46.2% 0.007 95);
+    --color-ink-700: oklch(37.2% 0.006 95);
+    --color-ink-800: oklch(27.2% 0.005 95);
+    --color-ink-900: oklch(18.8% 0.004 95);
+    --color-ink-950: oklch(13.2% 0.004 95);
+
+    --color-accent-100: oklch(94.9% 0.056 84);
+    --color-accent-700: oklch(52% 0.13 52);
+
+    --radius-card: 0.75rem;
+    --radius-control: 0.625rem;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-ink-50 text-ink-900 antialiased;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@utility container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-primary {
+    @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700;
+}
+
+@utility btn-secondary {
+    @apply btn bg-white text-ink-900 ring-1 ring-ink-200 ring-inset hover:bg-ink-50;
+}
+
+@utility btn-dark {
+    @apply btn bg-ink-900 text-white hover:bg-ink-800;
+}
+
+@utility btn-ghost {
+    @apply btn text-ink-700 hover:bg-ink-100;
+}
+
+@utility card {
+    @apply rounded-card bg-white ring-1 ring-ink-200;
+}
+
+@utility label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-800;
+}
+
+@utility input {
+    @apply block w-full rounded-control border-0 bg-white px-3 py-2.5 text-sm text-ink-900 ring-1 ring-ink-200 ring-inset placeholder:text-ink-400 focus:ring-2 focus:ring-brand-600;
+}
+
+@utility checkbox {
+    @apply size-4 rounded border-ink-300 text-brand-600 focus:ring-brand-600;
+}
+
+@utility badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ring-1 ring-inset;
+}
+
+@utility eyebrow {
+    @apply text-xs font-bold tracking-wider text-brand-600 uppercase;
+}
+
+@utility prose-vacancy {
+    @apply space-y-4 text-[15px] leading-7 text-ink-700;
+
+    & h2,
+    & h3 {
+        @apply pt-2 text-lg font-extrabold text-ink-900;
+    }
+
+    & ul {
+        @apply list-disc space-y-1 pl-5 marker:text-brand-600;
+    }
+
+    & ol {
+        @apply list-decimal space-y-1 pl-5;
+    }
+
+    & a {
+        @apply font-semibold text-brand-700 underline;
+    }
+
+    & strong {
+        @apply font-bold text-ink-900;
+    }
+}
+
+.leaflet-container {
+    font-family: inherit;
+}
