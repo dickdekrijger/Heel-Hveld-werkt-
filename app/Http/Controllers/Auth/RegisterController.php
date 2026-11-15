@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
+use App\Models\Site;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -43,6 +44,6 @@ class RegisterController extends Controller
         $request->session()->regenerate();
 
         return redirect()->intended(route('account.dashboard'))
-            ->with('status', 'Welkom bij Heel Hardinxveld Werkt, '.$user->firstName().'!');
+            ->with('status', 'Welkom bij '.Site::current()->name.', '.$user->firstName().'!');
     }
 }

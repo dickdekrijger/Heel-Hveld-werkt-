@@ -18,4 +18,14 @@ enum ParticipationStatus: string
             self::Closed => 'Afgesloten',
         };
     }
+
+    public function color(): string
+    {
+        return match ($this) {
+            self::New => 'warning',
+            self::Intake => 'info',
+            self::Matched => 'success',
+            self::Closed => 'gray',
+        };
+    }
 }

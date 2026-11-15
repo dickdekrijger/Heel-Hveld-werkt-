@@ -29,6 +29,6 @@ class ApplicationReceived extends Notification implements ShouldQueue
             ->line("Je sollicitatie op **{$vacancy->title}** is rechtstreeks bij {$vacancy->company->name} terechtgekomen.")
             ->line('Het bedrijf neemt zelf contact met je op.')
             ->action('Bekijk de vacature', route('vacancies.show', $vacancy))
-            ->salutation('Succes! Heel Hardinxveld Werkt');
+            ->salutation('Succes! '.$vacancy->site?->name);
     }
 }

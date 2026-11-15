@@ -5,12 +5,13 @@ namespace Tests\Feature;
 use App\Enums\ParticipationStatus;
 use App\Livewire\VacancyAlertForm;
 use App\Mail\VacancyAlertMail;
-use App\Models\ContactMessage;
+use App\Models\ParticipationOffer;
 use App\Models\ParticipationRequest;
 use App\Models\Sector;
 use App\Models\Vacancy;
 use App\Models\VacancyAlert;
-use App\Notifications\ContactMessageReceived;
+use App\Notifications\ConfirmVacancyAlert;
+use App\Notifications\ParticipationOfferReceived;
 use App\Notifications\ParticipationRequested;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -22,8 +23,9 @@ class AlertsAndParticipationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_visitor_can_create_alert(): void
+    public function test_visitor_can_create_alert_and_must_confirm_it(): void
     {
+        Notification::fake();
         Sector::create(['name' => 'Zorg & Welzijn', 'slug' => 'zorg-welzijn']);
 
         Livewire::test(VacancyAlertForm::class)
@@ -36,16 +38,32 @@ class AlertsAndParticipationTest extends TestCase
         $alert = VacancyAlert::sole();
         $this->assertSame('zoeker@example.com', $alert->email);
         $this->assertSame('zorg-welzijn', $alert->sector->slug);
+        $this->assertFalse($alert->isConfirmed());
+        Notification::assertSentOnDemand(ConfirmVacancyAlert::class);
+
+        $this->get(route('alerts.confirm', $alert->token))->assertOk()->assertSee('alert staat aan');
+        $this->assertTrue($alert->fresh()->isConfirmed());
+    }
+
+    public function test_unconfirmed_alerts_get_no_vacancies(): void
+    {
+        Mail::fake();
+        $vacancy = Vacancy::factory()->draft()->create();
+        VacancyAlert::create(['email' => 'nog-niet@example.com', 'frequency' => 'direct']);
+
+        $vacancy->update(['status' => 'published']);
+
+        Mail::assertNothingQueued();
     }
 
     public function test_instant_alert_is_sent_when_vacancy_is_published(): void
     {
         Mail::fake();
         $vacancy = Vacancy::factory()->draft()->create();
-        VacancyAlert::create(['email' => 'match@example.com', 'sector_id' => $vacancy->sector_id, 'frequency' => 'direct']);
-        VacancyAlert::create(['email' => 'all@example.com', 'sector_id' => null, 'frequency' => 'direct']);
-        VacancyAlert::create(['email' => 'other@example.com', 'sector_id' => Sector::factory()->create()->id, 'frequency' => 'direct']);
-        VacancyAlert::create(['email' => 'weekly@example.com', 'sector_id' => null, 'frequency' => 'wekelijks']);
+        VacancyAlert::create(['email' => 'match@example.com', 'sector_id' => $vacancy->sector_id, 'frequency' => 'direct', 'confirmed_at' => now()]);
+        VacancyAlert::create(['email' => 'all@example.com', 'sector_id' => null, 'frequency' => 'direct', 'confirmed_at' => now()]);
+        VacancyAlert::create(['email' => 'other@example.com', 'sector_id' => Sector::factory()->create()->id, 'frequency' => 'direct', 'confirmed_at' => now()]);
+        VacancyAlert::create(['email' => 'weekly@example.com', 'sector_id' => null, 'frequency' => 'wekelijks', 'confirmed_at' => now()]);
 
         $vacancy->update(['status' => 'published']);
 
@@ -57,7 +75,7 @@ class AlertsAndParticipationTest extends TestCase
     public function test_weekly_alert_bundles_new_vacancies(): void
     {
         Mail::fake();
-        $alert = VacancyAlert::create(['email' => 'week@example.com', 'frequency' => 'wekelijks']);
+        $alert = VacancyAlert::create(['email' => 'week@example.com', 'frequency' => 'wekelijks', 'confirmed_at' => now()]);
         $alert->forceFill(['created_at' => now()->subWeeks(2)])->save();
         Vacancy::factory()->count(2)->create(['published_at' => now()->subDays(2)]);
         Vacancy::factory()->create(['published_at' => now()->subDays(20)]);
@@ -97,19 +115,22 @@ class AlertsAndParticipationTest extends TestCase
             ->assertSessionHasErrors(['phone', 'email'], null, 'participation');
     }
 
-    public function test_contact_message_is_stored_and_forwarded(): void
+    public function test_offered_place_is_stored_and_forwarded(): void
     {
         Notification::fake();
 
-        $this->from(route('participate'))->post(route('contact.store'), [
-            'source' => 'aanbod',
-            'name' => 'Voetbalvereniging',
+        $this->post(route('contact.store'), [
+            'type' => 'vrijwilligerswerk',
+            'name' => 'Wilma de Groot',
+            'organisation' => 'Voetbalvereniging',
             'email' => 'vv@example.com',
             'message' => 'Wij hebben een plek voor een vrijwilliger.',
         ])->assertSessionHas('contact_sent');
 
-        $this->assertSame('aanbod', ContactMessage::sole()->source);
-        Notification::assertSentOnDemand(ContactMessageReceived::class);
+        $offer = ParticipationOffer::sole();
+        $this->assertSame('vrijwilligerswerk', $offer->type->value);
+        $this->assertSame('new', $offer->status->value);
+        Notification::assertSentOnDemand(ParticipationOfferReceived::class);
     }
 
     public function test_close_expired_command(): void

@@ -31,4 +31,15 @@ enum ApplicationStatus: string
             self::Hired => 'bg-emerald-50 text-emerald-800 ring-emerald-200',
         };
     }
+
+    public function color(): string
+    {
+        return match ($this) {
+            self::New => 'warning',
+            self::Viewed => 'gray',
+            self::Invited => 'info',
+            self::Rejected => 'danger',
+            self::Hired => 'success',
+        };
+    }
 }

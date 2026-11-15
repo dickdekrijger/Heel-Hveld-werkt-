@@ -9,6 +9,7 @@ use App\Notifications\NewApplication;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ApplicationController extends Controller
@@ -31,8 +32,16 @@ class ApplicationController extends Controller
     {
         abort_unless($vacancy->isLive(), 404);
 
+        // Honeypot ingevuld: bewaren als spam (zichtbaar in beheer), niemand mailen.
         if (filled($request->input('website'))) {
-            return redirect()->route('vacancies.show', $vacancy); // honeypot
+            $vacancy->applications()->create([
+                'name' => Str::limit((string) $request->input('name', 'Onbekend'), 120, ''),
+                'email' => Str::limit((string) $request->input('email', 'spam@onbekend'), 190, ''),
+                'motivation' => Str::limit((string) $request->input('motivation'), 2000),
+                'is_spam' => true,
+            ]);
+
+            return redirect()->route('vacancies.show', $vacancy);
         }
 
         $user = $request->user();

@@ -16,7 +16,7 @@
                 </label>
             @endforeach
         </div>
-        <p class="mt-4 text-sm text-ink-600">Meer dan 25 vacatures? <a href="mailto:{{ config('hhw.contact.email') }}?subject=Vacaturepakket%20op%20maat" class="font-bold text-brand-700">Vraag een pakket op maat aan</a>.</p>
+        <p class="mt-4 text-sm text-ink-600">Meer dan 25 vacatures? <a href="mailto:{{ $site->contactEmail() }}?subject=Vacaturepakket%20op%20maat" class="font-bold text-brand-700">Vraag een pakket op maat aan</a>.</p>
         <label class="mt-6 flex items-start gap-2.5 text-sm">
             <input type="checkbox" name="terms" value="1" class="checkbox mt-0.5" required>
             <span>Ik ga akkoord met een looptijd van 1 jaar met automatische verlenging, facturatie jaarlijks vooraf. Prijzen exclusief btw.</span>

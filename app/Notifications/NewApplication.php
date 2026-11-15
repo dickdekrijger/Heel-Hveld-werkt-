@@ -28,6 +28,6 @@ class NewApplication extends Notification implements ShouldQueue
             ->greeting('Goed nieuws!')
             ->line("{$this->application->name} heeft gesolliciteerd op **{$vacancy->title}**.")
             ->action('Bekijk de sollicitatie', route('employer.applications.show', $this->application))
-            ->line('Reageer snel: dorpsgenoten waarderen een vlot antwoord.');
+            ->line('Reageer snel: kandidaten uit de buurt waarderen een vlot antwoord.');
     }
 }

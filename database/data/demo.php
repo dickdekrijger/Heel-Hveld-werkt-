@@ -13,6 +13,27 @@ return [
         'Retail', 'Sales & Klantcontact', 'Techniek & Installatie', 'Zorg & Welzijn',
     ],
 
+    // Andere gemeentesites: [gemeente, soort plaats, merkkleur]
+    'sites' => [
+        ['Sliedrecht', 'dorp', '#0057a8'],
+        ['Molenlanden', 'gemeente', '#2e7d32'],
+        ['Gorinchem', 'stad', '#b71c1c'],
+        ['Papendrecht', 'dorp', '#6a1b9a'],
+        ['Goeree', 'eiland', '#f4b400'],
+    ],
+
+    // Voorbereide bedrijven (prospects) voor het opvolgbord
+    'prospects' => [
+        'Bakkerij Van Wijngaarden', 'Rijwielhandel De Bruin', 'Kooijman Betimmeringen', 'Van Bergeijk Transport',
+        'Timmerbedrijf Aan de Wiel', 'Adriaanse Houtbouw', 'EHBO Giessendam', 'Alblasserwaard Makelaars',
+        'Amarezorg', 'Slagerij Bart Adriaanse', 'Ambachtsheer Interieurs', 'Apotheek Hagi',
+        'Aqua Delta', 'Van Lomwel Verbouw', 'Loeve Fotografie', 'Arvaltech',
+        'Timmerfabriek Solide', 'BUTO Schilderwerken', 'Creon Logistics', 'Damen Marine Components',
+        'Elektroservice Holland', 'Dubbeldam Schade', 'Aannemingsbedrijf Stam', 'Bode Freight Protection',
+        'Bakkerij De Pauw', 'Buyk Constructies', 'Bouwmaatschappij Midden-Nederland', 'De Kuiper Infrabouw',
+        'Deurenfabriek Van der Plas', 'Exalto Industrie', 'Glashandel Van Noordenne', 'Kapsalon Hagi',
+    ],
+
     // naam => [sector, pakket, website]
     'companies' => [
         'Vinea Installatiegroep B.V.' => ['Bouw & Infra', 'groot', 'https://www.vinea.nl'],

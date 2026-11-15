@@ -1,14 +1,13 @@
-@php($c = config('hhw.contact'))
-<x-layouts.app title="Meedoen" description="Vrijwilligerswerk, een werkervaringsplek of een participatieplek in Hardinxveld-Giessendam. De gemeente helpt je op weg.">
+<x-layouts.app title="Meedoen" :description="'Vrijwilligerswerk, een werkervaringsplek of een participatieplek in '.$site->municipality.'. De gemeente helpt je op weg.'">
     <section class="border-b border-ink-200 bg-white">
         <div class="container-page py-12 sm:py-16">
-            <p class="eyebrow">Samen met de gemeente Hardinxveld-Giessendam</p>
-            <h1 class="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">Meedoen in het dorp, op jouw tempo</h1>
+            <p class="eyebrow inline-flex items-center gap-2">@if ($site->coatOfArmsUrl())<img src="{{ $site->coatOfArmsUrl() }}" alt="" class="size-6">@endif Samen met de gemeente {{ $site->municipality }}</p>
+            <h1 class="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">Meedoen in {{ $site->thePlace() }}, op jouw tempo</h1>
             <p class="mt-5 max-w-2xl text-lg leading-8 text-ink-600">Niet iedereen stapt direct in een betaalde baan. Via vrijwilligerswerk, een werkervaringsplek of een participatieplek doe je ervaring op, ontmoet je mensen en bouw je je ritme op.</p>
             <div class="mt-8 flex flex-wrap gap-3">
                 <a href="#aanvragen" class="btn-primary">Vraag een plek aan</a>
                 <a href="{{ route('register') }}" class="btn-secondary">Upload je cv</a>
-                <a href="mailto:{{ $c['email'] }}" class="btn-ghost">Contact met de gemeente</a>
+                <a href="mailto:{{ $site->contactEmail() }}" class="btn-ghost">Contact met de gemeente</a>
             </div>
         </div>
     </section>
@@ -38,7 +37,7 @@
             @foreach ([
                 ['Aanvraag', 'Vul het formulier hieronder in of neem contact op.'],
                 ['Kennismaking', 'Je krijgt snel een gesprek om te bespreken wat je zoekt.'],
-                ['Match', 'Samen zoek je een passende plek bij een organisatie of werkgever in het dorp.'],
+                ['Match', 'Samen zoek je een passende plek bij een organisatie of werkgever in '.$site->thePlace().'.'],
                 ['Begeleiding', 'Je start met een vaste contactpersoon en regelmatige gesprekken.'],
             ] as $i => [$step, $text])
                 <li class="card p-6">
@@ -56,9 +55,9 @@
                 <h2 class="text-xl font-extrabold text-white">Liever eerst even praten?</h2>
                 <p class="mt-2 text-sm leading-6">De gemeente denkt met je mee. Ook als je nog twijfelt of niet weet waar je moet beginnen.</p>
                 <ul class="mt-6 space-y-3 text-sm">
-                    <li><a href="mailto:{{ $c['email'] }}" class="font-semibold text-white underline-offset-4 hover:underline">Neem contact op met de gemeente</a></li>
-                    <li><a href="tel:{{ $c['phone_href'] }}" class="font-semibold text-white underline-offset-4 hover:underline">Bel Heel Hardinxveld Werkt: {{ $c['phone'] }}</a></li>
-                    <li>Loop binnen: {{ $c['street'] }} ({{ $c['walk_in'] }})</li>
+                    <li><a href="mailto:{{ $site->contactEmail() }}" class="font-semibold text-white underline-offset-4 hover:underline">Neem contact op met de gemeente</a></li>
+                    <li><a href="tel:{{ $site->phoneHref() }}" class="font-semibold text-white underline-offset-4 hover:underline">Bel {{ $site->name }}: {{ $site->phone }}</a></li>
+                    <li>Loop binnen: {{ $site->street }}@if ($site->walk_in_hours) ({{ $site->walk_in_hours }})@endif</li>
                 </ul>
             </div>
         </div>
@@ -111,7 +110,8 @@
                     <form method="POST" action="{{ route('contact.store') }}" class="relative space-y-5">
                         @csrf
                         <x-form.honeypot />
-                        <input type="hidden" name="source" value="aanbod">
+                        <x-form.select name="type" id="c-type" label="Soort plek" bag="contact" placeholder="Weet ik nog niet"
+                            :options="collect($types)->mapWithKeys(fn ($t) => [$t->value => $t->label()])" />
                         <div class="grid gap-5 sm:grid-cols-2">
                             <x-form.input name="name" id="c-name" label="Naam" required bag="contact" />
                             <x-form.input name="organisation" id="c-org" label="Organisatie (optioneel)" bag="contact" />

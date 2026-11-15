@@ -31,6 +31,6 @@ class ParticipationRequested extends Notification implements ShouldQueue
             ->line('**E-mail:** '.($r->email ?: '–'))
             ->line('**Uren per week:** '.($r->hours_per_week ?: '–'))
             ->line('**Goed in / lijkt leuk:** '.($r->interests ?: '–'))
-            ->action('Open in beheer', route('admin.participation.index'));
+            ->action('Open in beheer', url('/beheer/participation-requests'));
     }
 }

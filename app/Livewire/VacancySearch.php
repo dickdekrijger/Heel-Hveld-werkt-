@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Enums\EmploymentType;
 use App\Models\Sector;
+use App\Models\Site;
 use App\Models\Vacancy;
 use App\Services\Geocoder;
 use Illuminate\Database\Eloquent\Builder;
@@ -113,6 +114,7 @@ class VacancySearch extends Component
         $term = trim($this->q);
 
         return Vacancy::live()
+            ->forSite(Site::current())
             ->when($term !== '', fn (Builder $q) => $q->where(fn (Builder $q) => $q
                 ->where('title', 'like', "%{$term}%")
                 ->orWhere('description', 'like', "%{$term}%")
@@ -231,6 +233,7 @@ class VacancySearch extends Component
             'typeOptions' => EmploymentType::cases(),
             'hourOptions' => self::HOUR_BUCKETS,
             'origin' => $this->origin,
+            'site' => Site::current(),
         ]);
     }
 }

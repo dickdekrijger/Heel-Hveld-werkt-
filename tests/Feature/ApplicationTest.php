@@ -49,15 +49,18 @@ class ApplicationTest extends TestCase
             ->assertSessionHasErrors('consent');
     }
 
-    public function test_honeypot_blocks_bots(): void
+    public function test_honeypot_marks_application_as_spam_without_mailing(): void
     {
+        Notification::fake();
         $vacancy = Vacancy::factory()->create();
+        $this->employer($vacancy->company);
 
         $this->post(route('applications.store', $vacancy), [
             'name' => 'Bot', 'email' => 'bot@example.com', 'consent' => '1', 'website' => 'spam',
         ]);
 
-        $this->assertDatabaseCount('applications', 0);
+        $this->assertTrue(Application::sole()->is_spam);
+        Notification::assertNothingSent();
     }
 
     public function test_cannot_apply_to_draft(): void

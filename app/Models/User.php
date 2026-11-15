@@ -3,8 +3,11 @@
 namespace App\Models;
 
 use App\Enums\Role;
+use App\Models\Concerns\LogsActivity;
 use App\Notifications\ResetPassword;
 use Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -12,10 +15,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, LogsActivity, Notifiable;
 
     protected $fillable = [
         'name', 'email', 'password', 'role', 'company_id', 'phone',
@@ -37,6 +40,11 @@ class User extends Authenticatable
     public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void
     {
         $this->notify(new ResetPassword($token));
+    }
+
+    public function participationRequests(): HasMany
+    {
+        return $this->hasMany(ParticipationRequest::class);
     }
 
     public function company(): BelongsTo
@@ -79,10 +87,16 @@ class User extends Authenticatable
         return strtok($this->name, ' ') ?: $this->name;
     }
 
+    /** Toegang tot het Filament-beheer (/beheer). */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->isAdmin();
+    }
+
     public function homeRoute(): string
     {
         return match ($this->role) {
-            Role::Admin => route('admin.dashboard'),
+            Role::Admin => url('/beheer'),
             Role::Employer => route('employer.dashboard'),
             default => route('account.dashboard'),
         };

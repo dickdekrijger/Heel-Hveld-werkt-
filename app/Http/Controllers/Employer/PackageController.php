@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Employer;
 
 use App\Enums\Package;
 use App\Http\Controllers\Controller;
+use App\Services\CompanyCrm;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -16,7 +17,7 @@ class PackageController extends Controller
         return view('employer.package', ['company' => $request->user()->company]);
     }
 
-    public function update(Request $request): RedirectResponse
+    public function update(Request $request, CompanyCrm $crm): RedirectResponse
     {
         $company = $request->user()->company;
         $data = $request->validate([
@@ -33,10 +34,12 @@ class PackageController extends Controller
             ]);
         }
 
-        $company->update([
-            'package' => $package,
-            'package_started_at' => $company->package_started_at ?? now(),
-        ]);
+        $first = $company->package === null;
+        if ($first) {
+            $crm->makeCustomer($company, $package, sendInvoice: false); // factuur als concept; beheer verstuurt
+        } else {
+            $crm->changePackage($company, $package);
+        }
 
         return redirect()->route('employer.dashboard')->with('status', "Pakket {$package->label()} is actief. Je bedrijfspagina staat online. De factuur volgt achteraf.");
     }

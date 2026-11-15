@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Account;
-use App\Http\Controllers\Admin;
 use App\Http\Controllers\AlertController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Auth\EmployerRegistrationController;
@@ -10,37 +9,46 @@ use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\Employer;
+use App\Http\Controllers\EmployerOptOutController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ParticipationController;
 use App\Http\Controllers\VacancyController;
+use App\Models\Application;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
-// Publieke pagina's
-Route::get('/', HomeController::class)->name('home');
-Route::view('/over-ons', 'pages.about')->name('about');
-Route::view('/werkgevers/pakketten', 'pages.packages')->name('packages');
-Route::view('/privacy', 'pages.privacy')->name('privacy');
+// Publieke pagina's: alleen bedrijven en vacatures van de site van het huidige domein
+Route::middleware('site.scope')->group(function () {
+    Route::get('/', HomeController::class)->name('home');
+    Route::view('/over-ons', 'pages.about')->name('about');
+    Route::view('/werkgevers/pakketten', 'pages.packages')->name('packages');
+    Route::view('/privacy', 'pages.privacy')->name('privacy');
 
-Route::get('/vacatures', [VacancyController::class, 'index'])->name('vacancies.index');
-Route::get('/vacatures/{vacancy}', [VacancyController::class, 'show'])->name('vacancies.show');
-Route::get('/vacatures/{vacancy}/solliciteren', [ApplicationController::class, 'create'])->name('applications.create');
-Route::post('/vacatures/{vacancy}/solliciteren', [ApplicationController::class, 'store'])
-    ->middleware('throttle:10,1')->name('applications.store');
-Route::post('/vacatures/{vacancy}/bewaren', [VacancyController::class, 'toggleSave'])
-    ->middleware('auth')->name('vacancies.save');
+    Route::get('/vacatures', [VacancyController::class, 'index'])->name('vacancies.index');
+    Route::get('/vacatures/{vacancy}', [VacancyController::class, 'show'])->name('vacancies.show');
+    Route::get('/vacatures/{vacancy}/solliciteren', [ApplicationController::class, 'create'])->name('applications.create');
+    Route::post('/vacatures/{vacancy}/solliciteren', [ApplicationController::class, 'store'])
+        ->middleware('throttle:10,1')->name('applications.store');
+    Route::post('/vacatures/{vacancy}/bewaren', [VacancyController::class, 'toggleSave'])
+        ->middleware('auth')->name('vacancies.save');
 
-Route::get('/bedrijven', [CompanyController::class, 'index'])->name('companies.index');
-Route::get('/bedrijven/{company}', [CompanyController::class, 'show'])->name('companies.show');
-Route::post('/bedrijven/{company}/volgen', [CompanyController::class, 'toggleFollow'])
-    ->middleware('auth')->name('companies.follow');
+    Route::get('/bedrijven', [CompanyController::class, 'index'])->name('companies.index');
+    Route::get('/bedrijven/{company}', [CompanyController::class, 'show'])->name('companies.show');
+    Route::post('/bedrijven/{company}/volgen', [CompanyController::class, 'toggleFollow'])
+        ->middleware('auth')->name('companies.follow');
 
-Route::get('/meedoen', [ParticipationController::class, 'show'])->name('participate');
-Route::post('/meedoen/aanvraag', [ParticipationController::class, 'store'])
-    ->middleware('throttle:5,1')->name('participate.store');
-Route::post('/contact', [ParticipationController::class, 'contact'])
-    ->middleware('throttle:5,1')->name('contact.store');
+    Route::get('/meedoen', [ParticipationController::class, 'show'])->name('participate');
+    Route::post('/meedoen/aanvraag', [ParticipationController::class, 'store'])
+        ->middleware('throttle:5,1')->name('participate.store');
+    Route::post('/contact', [ParticipationController::class, 'contact'])
+        ->middleware('throttle:5,1')->name('contact.store');
 
-Route::get('/alerts/afmelden/{token}', [AlertController::class, 'unsubscribe'])->name('alerts.unsubscribe');
+    Route::get('/alerts/afmelden/{token}', [AlertController::class, 'unsubscribe'])->name('alerts.unsubscribe');
+    Route::get('/alerts/bevestigen/{token}', [AlertController::class, 'confirm'])->name('alerts.confirm');
+});
+
+Route::get('/werkgevers/afmelden/{company}', EmployerOptOutController::class)
+    ->middleware('signed')->name('employer.opt-out');
 
 // Inloggen en registreren
 Route::middleware('guest')->group(function () {
@@ -96,16 +104,11 @@ Route::middleware(['auth', 'role:employer'])->prefix('werkgevers')->name('employ
     Route::get('/cv-database/{user}', [Employer\CvDatabaseController::class, 'download'])->name('cvs.download');
 });
 
-// Beheer (gemeente / MUSTANG)
-Route::middleware(['auth', 'role:admin'])->prefix('beheer')->name('admin.')->group(function () {
-    Route::get('/', Admin\DashboardController::class)->name('dashboard');
-    Route::get('/bedrijven', [Admin\CompanyController::class, 'index'])->name('companies.index');
-    Route::get('/bedrijven/{company:id}', [Admin\CompanyController::class, 'edit'])->name('companies.edit');
-    Route::put('/bedrijven/{company:id}', [Admin\CompanyController::class, 'update'])->name('companies.update');
-    Route::get('/vacatures', [Admin\VacancyController::class, 'index'])->name('vacancies.index');
-    Route::patch('/vacatures/{vacancy:id}', [Admin\VacancyController::class, 'update'])->name('vacancies.update');
-    Route::get('/meedoen', [Admin\ParticipationController::class, 'index'])->name('participation.index');
-    Route::patch('/meedoen/{participationRequest}', [Admin\ParticipationController::class, 'update'])->name('participation.update');
-    Route::get('/berichten', [Admin\MessageController::class, 'index'])->name('messages.index');
-    Route::patch('/berichten/{contactMessage}', [Admin\MessageController::class, 'update'])->name('messages.update');
-});
+// Bestanden voor beheer (cv's staan privé)
+Route::get('/beheer-bestanden/sollicitaties/{application}/cv', function (Application $application) {
+    abort_unless($application->cv_path && Storage::disk('local')->exists($application->cv_path), 404);
+
+    return Storage::disk('local')->download($application->cv_path, 'cv-'.str($application->name)->slug().'.'.pathinfo($application->cv_path, PATHINFO_EXTENSION));
+})->middleware(['auth', 'role:admin'])->name('admin.applications.cv');
+
+// Beheer: Filament-paneel op /beheer (zie App\Providers\Filament\AdminPanelProvider).

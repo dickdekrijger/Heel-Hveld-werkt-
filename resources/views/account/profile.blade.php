@@ -22,7 +22,7 @@
                 @error('cv')<p class="mt-1.5 text-xs font-semibold text-brand-700">{{ $message }}</p>@enderror
                 <label class="mt-4 flex items-start gap-2.5 text-sm">
                     <input type="checkbox" name="cv_searchable" value="1" class="checkbox mt-0.5" @checked(old('cv_searchable', $user->cv_searchable))>
-                    <span>Werkgevers uit het dorp mogen mijn cv vinden in de cv-database.</span>
+                    <span>Werkgevers uit {{ $site->thePlace() }} mogen mijn cv vinden in de cv-database.</span>
                 </label>
             </div>
             <button class="btn-primary">Opslaan</button>

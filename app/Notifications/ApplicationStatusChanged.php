@@ -33,7 +33,7 @@ class ApplicationStatusChanged extends Notification implements ShouldQueue
                 ->line('Het bedrijf neemt contact met je op om een afspraak te maken.'),
             ApplicationStatus::Rejected => $message
                 ->line("{$vacancy->company->name} heeft besloten niet verder te gaan met je sollicitatie op **{$vacancy->title}**.")
-                ->line('Jammer! Er komen geregeld nieuwe vacatures in het dorp bij.')
+                ->line('Jammer! Er komen geregeld nieuwe vacatures bij.')
                 ->action('Bekijk alle vacatures', route('vacancies.index')),
             ApplicationStatus::Hired => $message
                 ->line("Gefeliciteerd! Je bent aangenomen als **{$vacancy->title}** bij {$vacancy->company->name}."),

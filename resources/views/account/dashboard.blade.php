@@ -1,7 +1,7 @@
 <x-account-portal title="Mijn account" :heading="'Hoi '.$user->firstName().'!'">
     @if (! $user->cv_path)
         <div class="mb-6 flex flex-col gap-3 rounded-card bg-brand-50 p-5 ring-1 ring-brand-100 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-sm text-brand-900"><strong>Tip:</strong> upload je cv, dan solliciteer je met één klik en kunnen werkgevers uit het dorp jou vinden.</p>
+            <p class="text-sm text-brand-900"><strong>Tip:</strong> upload je cv, dan solliciteer je met één klik en kunnen werkgevers uit {{ $site->thePlace() }} jou vinden.</p>
             <a href="{{ route('account.profile') }}" class="btn-primary shrink-0">Cv uploaden</a>
         </div>
     @endif
@@ -45,7 +45,7 @@
     <section class="mt-10">
         <h2 class="text-lg font-extrabold">Bedrijven die je volgt</h2>
         @if ($followed->isEmpty())
-            <p class="mt-3 card p-5 text-sm text-ink-600">Je volgt nog geen bedrijven. <a href="{{ route('companies.index') }}" class="font-bold text-brand-700">Bekijk de bedrijven in het dorp</a></p>
+            <p class="mt-3 card p-5 text-sm text-ink-600">Je volgt nog geen bedrijven. <a href="{{ route('companies.index') }}" class="font-bold text-brand-700">Bekijk de bedrijven in {{ $site->thePlace() }}</a></p>
         @else
             <div class="mt-3 flex flex-wrap gap-2">
                 @foreach ($followed as $company)

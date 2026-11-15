@@ -1,11 +1,26 @@
 # Heel Hardinxveld Werkt
 
-Het vacatureplatform van en voor Hardinxveld-Giessendam: alle banen, bijbanen, stages en
-vrijwilligerswerk uit het dorp op één plek. Een samenwerking van de Gemeente
-Hardinxveld-Giessendam en MUSTANG B.V.
+Het vacatureplatform van en voor Hardinxveld-Giessendam, en via hetzelfde platform alle andere
+"Heel … Werkt"-sites (één per gemeente, elk op een eigen domein). Een samenwerking van de
+gemeente en MUSTANG B.V.
 
 Dit is de herbouw van [heelhardinxveldwerkt.nl](https://heelhardinxveldwerkt.nl) op
-**Laravel 13, Livewire 4 en Tailwind CSS 4**.
+**Laravel 13, Livewire 4, Filament 5 en Tailwind CSS 4**.
+
+## Meerdere sites
+
+Elke gemeente heeft een eigen site (tabel `sites`). Het domein van het verzoek bepaalt welke site
+je ziet (`ResolveSite`); onbekende domeinen en `localhost` tonen de standaardsite
+(`HHW_DEFAULT_DOMAIN`). Per site in te stellen via **Beheer → Sites**:
+
+- domein, gemeente, provincie, soort plaats (dorp/stad/…), contactgegevens, inloopuren, GTM
+- huisstijl: merkkleur (hele kleurschaal wordt afgeleid, bij lichte kleuren donkere knoptekst), logo, favicon, gemeentewapen, foto's
+- teksten met standaardwaarden (`{gemeente}`, `{site}`, `{ons_plaats}` worden ingevuld)
+- partners ("Wie staan erachter", footer en uitnodigingsmail)
+- oude Jortt-handelsnaam
+
+Bedrijven, vacatures, sollicitaties, alerts en meedoen-aanvragen horen bij een site; publieke
+pagina's tonen alleen die van de eigen site.
 
 ## Functies
 
@@ -26,8 +41,15 @@ Dit is de herbouw van [heelhardinxveldwerkt.nl](https://heelhardinxveldwerkt.nl)
 - Sollicitaties beheren met statussen en een optionele mail naar de kandidaat
 - Cv-database vanaf pakket Middel (alleen kandidaten die daar toestemming voor gaven)
 
-**Beheer** (`/beheer`)
-- Kerncijfers, bedrijven en pakketten, vacaturemoderatie, meedoen-aanvragen (met status en notities) en berichten
+**Beheer** (`/beheer`, Filament)
+- **Dashboard**: omzet, betaald en openstaand, actieve vacatures, sollicitaties, werkzoekenden, bedrijven en grafieken
+- **Bedrijven**: tabbladen Bedrijf / Account, facturatie & opvolging / Vacatures / Facturen / Logboek; acties Klant maken (onboarding), Pakket wijzigen, Naar andere site, Testmail, Mail sturen (uitnodiging), Voorbeeld
+- **Opvolgbord**: kanban per site (Nieuw → Klaar voor update → Gemaild → Gebeld → Opvolgen → Akkoord → Klant / Geen interesse); slepen naar Klant start de onboarding
+- **Vacatures**, **Sollicitaties** (met spamfilter), **Werkzoekenden** (incl. beheerdersrechten), **Vacature-alerts** (dubbele opt-in, voorbeeldmail)
+- **Meedoen**: Aanvragen en Aangeboden plekken, met status en aantekeningen
+- **Facturatie**: jaarfactuur bij klant worden (12 × maandprijs + 21% btw), prorata bij upgrade, nummering `JJJJMM-NNN`, PDF, mailen, crediteren, herinneringen, Jortt
+- **Logboek**: wie deed wat, met de wijzigingen en vanaf welk apparaat
+- **Sectoren** en **Sites**
 
 ## Lokaal starten
 
@@ -44,7 +66,7 @@ Demo-accounts (alleen buiten productie geseed, wachtwoord `wachtwoord`):
 
 | Rol | E-mail |
 | --- | --- |
-| Beheer | `beheer@heelhardinxveldwerkt.nl` |
+| Beheer (`/beheer`) | `beheer@heelhardinxveldwerkt.nl` |
 | Werkgever (Den Dunnen Hoveniers) | `werkgever@example.com` |
 | Werkzoekende | `werkzoekende@example.com` |
 
@@ -55,6 +77,9 @@ Demo-accounts (alleen buiten productie geseed, wachtwoord `wachtwoord`):
 - Scheduler (`* * * * * php artisan schedule:run`):
   - `alerts:weekly`: vrijdag 08:00, wekelijkse vacature-alerts
   - `vacancies:close-expired`: dagelijks, sluit verlopen vacatures
+  - `invoices:remind`: werkdagen, betalingsherinneringen voor vervallen facturen
+  - `jortt:invoices`: dagelijks, betaalstatus ophalen uit Jortt (`--tradenames` toont de handelsnamen)
+- Jortt: zet `JORTT_CLIENT_ID`, `JORTT_CLIENT_SECRET` en `JORTT_TRADENAME_ID`. De endpoints volgen de publieke Jortt API v1; test ze eerst met een testadministratie.
 - `php artisan storage:link` voor bedrijfslogo's. Cv's staan privé op de `local`-disk en zijn alleen via geautoriseerde downloads bereikbaar.
 - In productie seedt `db:seed` alleen de sectoren.
 - Migratie van het huidige platform: zet bedrijven, vacatures en accounts over vanuit de oude database. Het historische aantal matches stel je in met `HHW_MATCHES_OFFSET`.
@@ -75,5 +100,9 @@ vendor/bin/pint --test
 | `app/Services/Geocoder.php` | PDOK-postcodelookup, afstand en reistijd |
 | `app/Services/AlertDispatcher.php` | Directe en wekelijkse vacature-alerts |
 | `app/Http/Controllers/{Employer,Account,Admin}` | Werkgeversportaal, account voor werkzoekenden, beheer |
-| `config/hhw.php` | Contactgegevens, gemeente-adres, social-boosttarieven |
+| `app/Models/Site.php` | Site met huisstijl, teksten en partners |
+| `app/Services/CompanyCrm.php` | Klant maken, pakket wijzigen, verhuizen, uitnodigen |
+| `app/Services/InvoiceService.php`, `JorttClient.php` | Facturatie en boekhoudkoppeling |
+| `app/Filament` | Backoffice: resources, opvolgbord, dashboardwidgets |
+| `config/hhw.php` | Standaarddomein, factuurafzender, Jortt, social-boosttarieven |
 | `database/data/demo.php` | Demodata (bedrijven en vacaturetitels van het huidige platform) |

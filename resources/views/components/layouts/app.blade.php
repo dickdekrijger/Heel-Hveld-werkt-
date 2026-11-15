@@ -5,24 +5,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ? $title.' | Heel Hardinxveld Werkt' : 'Heel Hardinxveld Werkt | Vind jouw volgende baan' }}</title>
-    <meta name="description" content="{{ $description ?? 'Het vacatureplatform van en voor Hardinxveld-Giessendam. Alle banen, bijbanen, stages en vrijwilligerswerk uit ons dorp op één plek.' }}">
-    <meta property="og:site_name" content="Heel Hardinxveld Werkt">
+    <title>{{ $title ? $title.' | '.$site->name : $site->name.' | Vind jouw volgende baan' }}</title>
+    <meta name="description" content="{{ $description ?? $site->text('footer_text') }}">
+    <meta property="og:site_name" content="{{ $site->name }}">
     <meta property="og:title" content="{{ $title ?? 'Werk vinden, dicht bij huis' }}">
-    <meta property="og:description" content="{{ $description ?? 'Alle banen, bijbanen, stages en vrijwilligerswerk uit Hardinxveld-Giessendam op één plek.' }}">
-    <meta property="og:image" content="{{ asset('images/logo.png') }}">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <meta property="og:description" content="{{ $description ?? $site->text('home_intro') }}">
+    <meta property="og:image" content="{{ $site->logoUrl() }}">
+    <link rel="icon" href="{{ $site->faviconUrl() }}">
     <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('favicon-96x96.png') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
-    <meta name="theme-color" content="#d20929">
+    <meta name="theme-color" content="{{ $site->brandColor() }}">
     {{ $head ?? '' }}
-    @if (config('hhw.gtm_id'))
-        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',@js(config('hhw.gtm_id')));</script>
+    @if ($site->gtm_id ?: config('hhw.gtm_id'))
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',@js($site->gtm_id ?: config('hhw.gtm_id')));</script>
     @endif
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>{!! $site->brandCss() !!}</style>
     @livewireStyles
 </head>
 <body class="flex min-h-full flex-col">

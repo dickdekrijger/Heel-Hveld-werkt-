@@ -3,7 +3,7 @@
         <div class="container-page flex flex-col gap-4 py-8 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
-                    {{ $vacancies->total() }} {{ $vacancies->total() === 1 ? 'vacature' : 'vacatures' }} in het dorp
+                    {{ $vacancies->total() }} {{ $vacancies->total() === 1 ? 'vacature' : 'vacatures' }} in {{ $site->thePlace() }}
                 </h1>
                 <p class="mt-1 text-sm text-ink-500" wire:loading.delay>Bezig met zoeken…</p>
             </div>

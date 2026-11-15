@@ -20,4 +20,30 @@ return [
     'boost_rates' => [10, 20, 30],
 
     'gtm_id' => env('GTM_ID'),
+
+    // Domein van de standaardsite (ook gebruikt voor localhost en onbekende domeinen).
+    'default_domain' => env('HHW_DEFAULT_DOMAIN', 'heelhardinxveldwerkt.nl'),
+
+    'invoicing' => [
+        'vat_rate' => 21,
+        'payment_term_days' => 14,
+        'seller' => [
+            'name' => env('HHW_SELLER_NAME', 'MUSTANG B.V.'),
+            'address' => env('HHW_SELLER_ADDRESS', 'Peulenstraat 240, 3371 AS Hardinxveld-Giessendam'),
+            'kvk' => env('HHW_SELLER_KVK'),
+            'vat_number' => env('HHW_SELLER_VAT'),
+            'iban' => env('HHW_SELLER_IBAN'),
+            'email' => env('HHW_SELLER_EMAIL', 'facturen@mustang.dev'),
+        ],
+    ],
+
+    'jortt' => [
+        'client_id' => env('JORTT_CLIENT_ID'),
+        'client_secret' => env('JORTT_CLIENT_SECRET'),
+        // Nieuwe facturen van alle sites komen onder één handelsnaam.
+        'tradename' => env('JORTT_TRADENAME'),
+        'tradename_id' => env('JORTT_TRADENAME_ID'),
+        'base_url' => env('JORTT_BASE_URL', 'https://api.jortt.nl'),
+        'token_url' => env('JORTT_TOKEN_URL', 'https://app.jortt.nl/oauth-provider/oauth/token'),
+    ],
 ];

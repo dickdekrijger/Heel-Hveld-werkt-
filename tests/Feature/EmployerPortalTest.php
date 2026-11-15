@@ -93,7 +93,7 @@ class EmployerPortalTest extends TestCase
         $this->assertSame(VacancyStatus::Closed, $vacancy->fresh()->status);
 
         $this->actingAs($employer)->delete(route('employer.vacancies.destroy', $vacancy));
-        $this->assertModelMissing($vacancy);
+        $this->assertSoftDeleted($vacancy);
     }
 
     public function test_employer_cannot_touch_other_companies_vacancy(): void
@@ -133,7 +133,7 @@ class EmployerPortalTest extends TestCase
     public function test_candidates_cannot_open_employer_portal(): void
     {
         $this->actingAs($this->candidate())->get(route('employer.dashboard'))->assertRedirect(route('account.dashboard'));
-        $this->actingAs($this->candidate())->get(route('admin.dashboard'))->assertRedirect(route('account.dashboard'));
+        $this->actingAs($this->candidate())->get('/beheer')->assertForbidden();
     }
 
     public function test_employer_pages_render(): void

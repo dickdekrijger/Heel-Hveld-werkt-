@@ -10,8 +10,8 @@
 @endphp
 <header x-data="{ open: false }" class="sticky top-0 z-40 border-b border-ink-200 bg-white/95 backdrop-blur">
     <div class="container-page flex h-16 items-center justify-between gap-4">
-        <a href="{{ route('home') }}" class="shrink-0" aria-label="Heel Hardinxveld Werkt, naar de homepage">
-            <img src="{{ asset('images/logo.png') }}" alt="Heel Hardinxveld Werkt" class="h-9 w-auto">
+        <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ $site->name }}, naar de homepage">
+            <img src="{{ $site->logoUrl() }}" alt="{{ $site->name }}" class="h-9 w-auto">
         </a>
 
         <nav class="hidden items-center gap-1 xl:flex" aria-label="Hoofdmenu">

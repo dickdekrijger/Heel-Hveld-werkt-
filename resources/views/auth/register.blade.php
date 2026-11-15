@@ -1,7 +1,7 @@
 <x-layouts.app title="Account aanmaken">
     <section class="container-page max-w-md py-12 sm:py-16">
         <h1 class="text-3xl font-extrabold tracking-tight">Maak een account</h1>
-        <p class="mt-2 text-ink-600">Solliciteer sneller, bewaar vacatures, volg bedrijven en laat werkgevers uit het dorp jou vinden.</p>
+        <p class="mt-2 text-ink-600">Solliciteer sneller, bewaar vacatures, volg bedrijven en laat werkgevers uit {{ $site->thePlace() }} jou vinden.</p>
 
         <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data" class="mt-8 space-y-5 card p-6 sm:p-8">
             @csrf
@@ -17,7 +17,7 @@
             </div>
             <label class="flex items-start gap-2.5 text-sm">
                 <input type="checkbox" name="cv_searchable" value="1" class="checkbox mt-0.5" @checked(old('cv_searchable'))>
-                <span>Werkgevers uit het dorp mogen mijn cv vinden in de cv-database. Dit kun je altijd weer uitzetten.</span>
+                <span>Werkgevers uit {{ $site->thePlace() }} mogen mijn cv vinden in de cv-database. Dit kun je altijd weer uitzetten.</span>
             </label>
             <button class="btn-primary w-full py-3">Account aanmaken</button>
         </form>

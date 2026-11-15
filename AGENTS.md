@@ -1,8 +1,11 @@
 # Heel Hardinxveld Werkt: projectrichtlijnen
 
-Laravel 13 + Livewire 4 + Tailwind CSS 4 (Vite). Alle gebruikersteksten zijn in het Nederlands (je-vorm, informeel en helder). De code zelf is in het Engels.
+Laravel 13 + Livewire 4 + Filament 5 (backoffice op /beheer) + Tailwind CSS 4 (Vite). Multi-site: één "Heel … Werkt"-site per gemeente. Alle gebruikersteksten zijn in het Nederlands (je-vorm, informeel en helder). De code zelf is in het Engels.
 
 ## Conventies
+- Site-gebonden modellen gebruiken `BelongsToSite`. Op publieke routes (`site.scope`) filtert een global scope op `Site::current()`; in Livewire-componenten filter je expliciet met `->forSite(Site::current())`. Views krijgen `$site`; gebruik `$site->text(...)`, `$site->thePlace()` en `$site->municipality` in plaats van vaste Hardinxveld-teksten.
+- Filament injecteert closure-parameters op naam: gebruik `$query`, `$record`, `$data`, `$state`, nooit `$q`.
+- Bedrijfsacties lopen via `App\Services\CompanyCrm`, facturen via `App\Services\InvoiceService`; wijzigingen komen automatisch in het logboek (`LogsActivity`).
 - Domeinwaarden leven in `app/Enums` (labels, prijzen en limieten daar, niet in views).
 - Publieke zichtbaarheid loopt altijd via `Vacancy::live()` / `Company::listed()`. Een bedrijf is pas zichtbaar met een pakket.
 - Pakketlimiet: `Company::canPublishPaidVacancy()`. Stages en vrijwilligerswerk (`EmploymentType::isFree()`) tellen niet mee.

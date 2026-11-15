@@ -16,4 +16,13 @@ enum VacancyStatus: string
             self::Closed => 'Gesloten',
         };
     }
+
+    public function color(): string
+    {
+        return match ($this) {
+            self::Draft => 'gray',
+            self::Published => 'success',
+            self::Closed => 'danger',
+        };
+    }
 }

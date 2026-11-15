@@ -17,7 +17,9 @@ class AlertDispatcher
             return 0;
         }
 
-        $alerts = VacancyAlert::query()
+        $alerts = VacancyAlert::withoutGlobalScopes()
+            ->where('site_id', $vacancy->site_id)
+            ->whereNotNull('confirmed_at')
             ->where('frequency', AlertFrequency::Instant)
             ->where(fn ($q) => $q->whereNull('sector_id')->orWhere('sector_id', $vacancy->sector_id))
             ->get();
@@ -35,11 +37,12 @@ class AlertDispatcher
     {
         $sent = 0;
 
-        VacancyAlert::query()->where('frequency', AlertFrequency::Weekly)->with('sector')->chunkById(200, function ($alerts) use (&$sent) {
+        VacancyAlert::withoutGlobalScopes()->whereNotNull('confirmed_at')->where('frequency', AlertFrequency::Weekly)->with('sector')->chunkById(200, function ($alerts) use (&$sent) {
             foreach ($alerts as $alert) {
                 $since = max($alert->last_sent_at ?? now()->subWeek(), $alert->created_at, now()->subWeek());
 
-                $vacancies = Vacancy::live()
+                $vacancies = Vacancy::withoutGlobalScopes()->live()
+                    ->where('site_id', $alert->site_id)
                     ->with('company')
                     ->where('published_at', '>', $since)
                     ->when($alert->sector_id, fn ($q) => $q->where('sector_id', $alert->sector_id))

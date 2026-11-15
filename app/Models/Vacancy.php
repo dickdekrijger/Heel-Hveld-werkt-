@@ -3,8 +3,11 @@
 namespace App\Models;
 
 use App\Enums\EmploymentType;
+use App\Enums\SalaryPeriod;
 use App\Enums\VacancyStatus;
+use App\Models\Concerns\BelongsToSite;
 use App\Models\Concerns\HasUniqueSlug;
+use App\Models\Concerns\LogsActivity;
 use App\Observers\VacancyObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
@@ -13,6 +16,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Number;
 use Illuminate\Support\Str;
@@ -20,13 +24,14 @@ use Illuminate\Support\Str;
 #[ObservedBy(VacancyObserver::class)]
 class Vacancy extends Model
 {
-    use HasFactory, HasUniqueSlug;
+    use BelongsToSite, HasFactory, HasUniqueSlug, LogsActivity, SoftDeletes;
 
     protected $fillable = [
         'company_id', 'sector_id', 'title', 'slug', 'employment_type',
         'hours_min', 'hours_max', 'salary_min', 'salary_max', 'location',
         'postcode', 'latitude', 'longitude', 'description', 'apply_email',
-        'apply_phone', 'apply_url', 'status', 'published_at', 'closes_at',
+        'apply_phone', 'apply_url', 'status', 'published_at', 'closes_at', 'site_id',
+        'remote_possible', 'salary_period', 'video_url',
     ];
 
     protected function casts(): array
@@ -34,6 +39,8 @@ class Vacancy extends Model
         return [
             'employment_type' => EmploymentType::class,
             'status' => VacancyStatus::class,
+            'salary_period' => SalaryPeriod::class,
+            'remote_possible' => 'boolean',
             'published_at' => 'datetime',
             'closes_at' => 'date',
             'latitude' => 'float',
@@ -44,6 +51,11 @@ class Vacancy extends Model
     protected function slugSource(): string
     {
         return $this->title;
+    }
+
+    protected function inferSiteId(): ?int
+    {
+        return $this->company_id ? Company::withoutGlobalScopes()->whereKey($this->company_id)->value('site_id') : null;
     }
 
     public function company(): BelongsTo
@@ -100,11 +112,12 @@ class Vacancy extends Model
     public function salaryLabel(): ?string
     {
         $fmt = fn (int $v) => '€ '.Number::format($v, locale: 'nl');
+        $suffix = ' '.($this->salary_period ?? SalaryPeriod::Month)->suffix();
 
         return match (true) {
-            $this->salary_min && $this->salary_max => $fmt($this->salary_min).' – '.$fmt($this->salary_max).' p/m',
-            (bool) $this->salary_min => 'vanaf '.$fmt($this->salary_min).' p/m',
-            (bool) $this->salary_max => 'tot '.$fmt($this->salary_max).' p/m',
+            $this->salary_min && $this->salary_max => $fmt($this->salary_min).' – '.$fmt($this->salary_max).$suffix,
+            (bool) $this->salary_min => 'vanaf '.$fmt($this->salary_min).$suffix,
+            (bool) $this->salary_max => 'tot '.$fmt($this->salary_max).$suffix,
             default => null,
         };
     }

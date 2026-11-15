@@ -14,6 +14,11 @@ class VacancyObserver
             $vacancy->published_at = now();
         }
 
+        // Vacatures horen bij de site van hun bedrijf.
+        if ($vacancy->isDirty('company_id') || $vacancy->site_id === null) {
+            $vacancy->site_id = $vacancy->company()->withoutGlobalScopes()->value('site_id') ?? $vacancy->site_id;
+        }
+
         // Neem de locatie van het bedrijf over als de vacature zelf geen coördinaten heeft.
         if ($vacancy->latitude === null && $vacancy->company) {
             $vacancy->latitude = $vacancy->company->latitude;

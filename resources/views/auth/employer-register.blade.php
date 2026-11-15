@@ -9,7 +9,7 @@
             <x-form.input name="company_name" label="Bedrijfsnaam" required autocomplete="organization" />
             <x-form.input name="email" label="E-mailadres" type="email" required hint="Hiermee log je in. Sollicitatiemeldingen gaan ook hierheen." autocomplete="email" />
             <div class="grid gap-5 sm:grid-cols-2">
-                <x-form.input name="city" label="Plaats" value="Hardinxveld-Giessendam" />
+                <x-form.input name="city" label="Plaats" :value="$site->municipality" />
                 <x-form.input name="kvk_number" label="KvK-nummer" inputmode="numeric" maxlength="8" />
             </div>
             <x-form.select name="package" label="Pakket" placeholder="Later kiezen" :value="$selectedPackage?->value"

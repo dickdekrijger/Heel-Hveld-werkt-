@@ -2,13 +2,18 @@
 
 namespace Database\Seeders;
 
+use App\Enums\CompanyOrigin;
+use App\Enums\CrmStatus;
 use App\Enums\Role;
 use App\Enums\VacancyStatus;
 use App\Models\Company;
 use App\Models\Sector;
+use App\Models\Site;
 use App\Models\User;
 use App\Models\Vacancy;
+use App\Services\InvoiceService;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
@@ -16,12 +21,37 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(SectorSeeder::class);
+        $site = Site::default(); // maakt Heel Hardinxveld Werkt aan als die er nog niet is
 
         if (app()->isProduction()) {
-            return; // In productie alleen de basisdata (sectoren).
+            return; // In productie alleen de basisdata (sectoren en de standaardsite).
         }
 
         $data = require database_path('data/demo.php');
+
+        $site->update([
+            'gtm_id' => null,
+            'partners' => [
+                ...Site::defaultPartners('Hardinxveld-Giessendam'),
+            ],
+        ]);
+        $partners = $site->partners;
+        $partners[0]['logo'] = 'images/partners/gemeente-hardinxveld-giessendam.png';
+        $partners[0]['footer_name'] = "Gemeente\nHardinxveld-Giessendam";
+        $site->update(['partners' => $partners, 'jortt_tradename' => 'Heel Hardinxveld Werkt']);
+
+        foreach ($data['sites'] as [$municipality, $kind, $color]) {
+            Site::create([
+                'name' => "Heel {$municipality} Werkt",
+                'domain' => 'heel'.Str::slug($municipality, '').'werkt.nl',
+                'municipality' => $municipality,
+                'province' => 'Zuid-Holland',
+                'place_kind' => $kind,
+                'brand_color' => $color,
+                'email' => 'info@heel'.Str::slug($municipality, '').'werkt.nl',
+                'partners' => Site::defaultPartners($municipality),
+            ]);
+        }
         $sectors = Sector::pluck('id', 'name');
 
         $companies = collect($data['companies'])->map(function (array $info, string $name) use ($sectors) {
@@ -30,6 +60,10 @@ class DatabaseSeeder extends Seeder
             $seed = crc32($name);
 
             return Company::create([
+                'site_id' => Site::default()->id,
+                'is_verified' => true,
+                'crm_status' => CrmStatus::Customer,
+                'origin' => $package === 'groot' ? CompanyOrigin::Prepared : CompanyOrigin::SelfRegistered,
                 'name' => $name,
                 'sector_id' => $sectors[$sector],
                 'package' => $package,
@@ -66,6 +100,37 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
+        // Facturen: jaarfactuur per betalende klant, deels betaald, enkele vervallen.
+        $invoices = app(InvoiceService::class);
+        $companies->filter(fn ($c) => $c->package?->monthlyPrice())->values()->each(function (Company $company, int $i) use ($invoices) {
+            $this->travelTo(now()->subDays(75 - $i * 3), function () use ($company, $invoices, $i) {
+                $invoice = $invoices->finalize($invoices->annual($company, $company->package));
+                $invoice->forceFill(['mailed_at' => now()])->save();
+                if ($i % 3 !== 0) {
+                    $invoices->markPaid($invoice);
+                }
+            });
+        });
+
+        // Prospects voor het opvolgbord (door ons voorbereid, nog geen klant).
+        $statuses = [CrmStatus::New, CrmStatus::New, CrmStatus::New, CrmStatus::ReadyForUpdate, CrmStatus::Mailed, CrmStatus::Mailed, CrmStatus::Called, CrmStatus::FollowUp, CrmStatus::Agreed, CrmStatus::NotInterested];
+        foreach ($data['prospects'] as $i => $name) {
+            $status = $statuses[$i % count($statuses)];
+            Company::create([
+                'site_id' => Site::default()->id,
+                'name' => $name,
+                'city' => 'Hardinxveld-Giessendam',
+                'email' => 'info@'.Str::slug($name).'.example',
+                'phone' => '0184 6'.str_pad((string) (($i * 7919) % 100000), 5, '0', STR_PAD_LEFT),
+                'origin' => CompanyOrigin::Prepared,
+                'crm_status' => $status,
+                'is_verified' => false,
+                'invited_at' => in_array($status, [CrmStatus::Mailed, CrmStatus::Called, CrmStatus::FollowUp, CrmStatus::Agreed], true) ? now()->subDays(17 - $i % 9) : null,
+                'mail_refused_at' => $status === CrmStatus::NotInterested ? now()->subDays(5) : null,
+                'board_position' => $i,
+            ]);
+        }
+
         User::create([
             'name' => 'Beheerder',
             'email' => 'beheer@heelhardinxveldwerkt.nl',
@@ -90,6 +155,16 @@ class DatabaseSeeder extends Seeder
             'city' => 'Hardinxveld-Giessendam',
             'headline' => 'Hovenier met 5 jaar ervaring',
         ]);
+    }
+
+    private function travelTo(Carbon $moment, callable $callback): void
+    {
+        Carbon::setTestNow($moment);
+        try {
+            $callback();
+        } finally {
+            Carbon::setTestNow();
+        }
     }
 
     private function description(string $title, string $company, string $type): string

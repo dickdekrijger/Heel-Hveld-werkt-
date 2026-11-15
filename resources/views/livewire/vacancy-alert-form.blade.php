@@ -1,10 +1,14 @@
 <div>
     @if ($done)
         <div class="mt-4 rounded-control bg-emerald-50 p-4 text-sm font-semibold text-emerald-900 ring-1 ring-emerald-200" role="status">
-            Je alert staat aan! Je ontvangt {{ $frequency === 'direct' ? 'een mail zodra er een nieuwe vacature online komt' : 'elke vrijdagochtend de nieuwe vacatures van die week' }}. Afmelden kan altijd onderaan de mail.
+            @if ($confirmed)
+                Je alert staat aan! Je ontvangt {{ $frequency === 'direct' ? 'een mail zodra er een nieuwe vacature online komt' : 'elke vrijdagochtend de nieuwe vacatures van die week' }}. Afmelden kan altijd onderaan de mail.
+            @else
+                Check je mailbox: klik op de link in de mail van ons om je alert aan te zetten.
+            @endif
         </div>
     @else
-        <p class="mt-1 text-sm text-ink-600">Kies je vakgebied. Nieuwe vacatures uit het dorp komen direct bij je binnen, zonder account of app.</p>
+        <p class="mt-1 text-sm text-ink-600">Kies je vakgebied. Nieuwe vacatures uit {{ $site->thePlace() }} komen direct bij je binnen, zonder account of app.</p>
         <form wire:submit="save" class="mt-5 space-y-5">
             <div>
                 <label for="alert-sector" class="label">Vakgebied</label>

@@ -3,9 +3,14 @@
     <section class="relative overflow-hidden border-b border-ink-200 bg-white">
         <div class="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-brand-50 blur-3xl" aria-hidden="true"></div>
         <div class="container-page relative py-14 sm:py-20">
-            <p class="eyebrow">Voor en door Hardinxveld-Giessendam</p>
-            <h1 class="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-ink-950 sm:text-6xl">Werk vinden, <span class="text-brand-600">dicht bij huis</span></h1>
-            <p class="mt-5 max-w-xl text-lg leading-8 text-ink-600">Alle banen, bijbanen, stages en vrijwilligerswerk uit ons dorp op één plek.</p>
+            <p class="eyebrow">{{ $site->text('home_eyebrow') }}</p>
+            <h1 class="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-ink-950 sm:text-6xl">@php($heading = $site->text('home_heading'))
+                @if (str_contains($heading, ', '))
+                    {{ \Illuminate\Support\Str::before($heading, ', ') }}, <span class="text-brand-600">{{ \Illuminate\Support\Str::after($heading, ', ') }}</span>
+                @else
+                    {{ $heading }}
+                @endif</h1>
+            <p class="mt-5 max-w-xl text-lg leading-8 text-ink-600">{{ $site->text('home_intro') }}</p>
 
             <form action="{{ route('vacancies.index') }}" method="GET" class="mt-8 flex max-w-2xl flex-col gap-2 rounded-card bg-white p-2 shadow-lg ring-1 ring-ink-200 sm:flex-row" role="search">
                 <label for="hero-q" class="sr-only">Zoek op functie, bedrijf of trefwoord</label>
@@ -33,7 +38,7 @@
         <div class="flex items-end justify-between gap-4">
             <div>
                 <p class="eyebrow">Vers van de pers</p>
-                <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Nieuw in het dorp</h2>
+                <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Nieuw in {{ $site->thePlace() }}</h2>
             </div>
             <a href="{{ route('vacancies.index') }}" class="text-sm font-bold text-brand-700 hover:text-brand-800">Alle {{ $vacancyCount }} vacatures <span aria-hidden="true">→</span></a>
         </div>
@@ -57,9 +62,9 @@
                 <dt class="text-sm font-semibold text-ink-500">Lokale werkgevers</dt>
                 <dd class="mt-1 text-4xl font-extrabold text-ink-950">{{ $companyCount }}</dd>
             </div>
-            <div class="card bg-brand-600 p-6 ring-brand-600">
-                <dt class="text-sm font-semibold text-brand-100">Herkomst</dt>
-                <dd class="mt-1 text-4xl font-extrabold text-white">100% <span class="text-base font-semibold text-brand-100">uit Hardinxveld-Giessendam</span></dd>
+            <div class="card bg-brand-600 p-6 text-on-brand ring-brand-600">
+                <dt class="text-sm font-semibold opacity-80">Herkomst</dt>
+                <dd class="mt-1 text-4xl font-extrabold">100% <span class="text-base font-semibold opacity-80">uit {{ $site->municipality }}</span></dd>
             </div>
         </dl>
     </section>
@@ -91,7 +96,7 @@
         <div class="relative overflow-hidden rounded-card bg-ink-950 px-6 py-10 sm:px-12 sm:py-14">
             <div class="pointer-events-none absolute -right-10 -bottom-20 size-72 rounded-full bg-brand-600/30 blur-3xl" aria-hidden="true"></div>
             <div class="relative max-w-xl">
-                <h2 class="text-2xl font-extrabold text-white sm:text-3xl">Werkgever in het dorp?</h2>
+                <h2 class="text-2xl font-extrabold text-white sm:text-3xl">Werkgever in {{ $site->thePlace() }}?</h2>
                 <p class="mt-3 text-base leading-7 text-ink-300">Plaats je vacature en bereik werkzoekenden die om de hoek wonen. Geen tussenpartijen, gewoon rechtstreeks contact. Stages en vrijwilligerswerk zijn altijd gratis.</p>
                 <div class="mt-6 flex flex-wrap gap-3">
                     <a href="{{ route('employer.register') }}" class="btn-primary">Plaats een vacature</a>

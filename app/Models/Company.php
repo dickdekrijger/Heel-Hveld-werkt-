@@ -2,26 +2,33 @@
 
 namespace App\Models;
 
+use App\Enums\CompanyOrigin;
+use App\Enums\CrmStatus;
 use App\Enums\Package;
 use App\Enums\VacancyStatus;
+use App\Models\Concerns\BelongsToSite;
 use App\Models\Concerns\HasUniqueSlug;
+use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Company extends Model
 {
-    use HasFactory, HasUniqueSlug;
+    use BelongsToSite, HasFactory, HasUniqueSlug, LogsActivity, SoftDeletes;
 
     protected $fillable = [
         'name', 'slug', 'sector_id', 'kvk_number', 'email', 'phone', 'website',
         'address', 'postcode', 'city', 'latitude', 'longitude', 'about',
-        'logo_path', 'package', 'package_started_at', 'is_active',
+        'logo_path', 'package', 'package_started_at', 'is_active', 'site_id', 'crm_status', 'origin',
+        'is_verified', 'is_free', 'invited_at', 'mail_refused_at', 'last_mailed_at', 'billing_street',
+        'billing_postcode', 'billing_city', 'invoice_email', 'board_position', 'jortt_customer_id',
     ];
 
     protected function casts(): array
@@ -30,9 +37,29 @@ class Company extends Model
             'package' => Package::class,
             'package_started_at' => 'datetime',
             'is_active' => 'boolean',
+            'is_verified' => 'boolean',
+            'is_free' => 'boolean',
+            'crm_status' => CrmStatus::class,
+            'origin' => CompanyOrigin::class,
+            'invited_at' => 'datetime',
+            'mail_refused_at' => 'datetime',
+            'last_mailed_at' => 'datetime',
             'latitude' => 'float',
             'longitude' => 'float',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // Verhuist een bedrijf naar een andere site, dan gaan vacatures en sollicitaties mee.
+        static::updated(function (Company $company) {
+            if (! $company->wasChanged('site_id')) {
+                return;
+            }
+            $vacancyIds = Vacancy::withoutGlobalScopes()->withTrashed()->where('company_id', $company->id)->pluck('id');
+            Vacancy::withoutGlobalScopes()->whereKey($vacancyIds)->update(['site_id' => $company->site_id]);
+            Application::withoutGlobalScopes()->whereIn('vacancy_id', $vacancyIds)->update(['site_id' => $company->site_id]);
+        });
     }
 
     protected function slugSource(): string
@@ -60,15 +87,43 @@ class Company extends Model
         return $this->belongsToMany(User::class, 'company_followers')->withTimestamps();
     }
 
-    /** Een bedrijfspagina staat online zodra er een pakket gekozen is. */
+    /** Een bedrijfspagina staat online als het bedrijf geverifieerd is en een pakket heeft. */
     public function scopeListed(Builder $query): void
     {
-        $query->where('is_active', true)->whereNotNull('package');
+        $query->where('companies.is_active', true)
+            ->where('companies.is_verified', true)
+            ->whereNotNull('companies.package');
     }
 
     public function isListed(): bool
     {
-        return $this->is_active && $this->package !== null;
+        return $this->is_active && $this->is_verified && $this->package !== null && ! $this->trashed();
+    }
+
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    public function participationOffers(): HasMany
+    {
+        return $this->hasMany(ParticipationOffer::class);
+    }
+
+    public function hasAccount(): bool
+    {
+        return $this->users()->exists();
+    }
+
+    public function billingEmail(): ?string
+    {
+        return $this->invoice_email ?: $this->email;
+    }
+
+    /** Mag er gemaild worden (niet afgemeld/geweigerd)? */
+    public function canBeMailed(): bool
+    {
+        return filled($this->email) && $this->mail_refused_at === null;
     }
 
     public function liveVacancies(): HasMany

@@ -1,8 +1,8 @@
 <x-employer-portal title="Cv-database">
     @if (! $company->hasCvDatabase())
         <div class="max-w-xl card p-8">
-            <h2 class="text-xl font-extrabold">Vind talent uit het dorp</h2>
-            <p class="mt-2 text-ink-600">In de cv-database staan dorpsgenoten die hebben aangegeven dat werkgevers hen mogen benaderen. Toegang zit in de pakketten Middel, Groot en Op maat.</p>
+            <h2 class="text-xl font-extrabold">Vind talent uit {{ $site->thePlace() }}</h2>
+            <p class="mt-2 text-ink-600">In de cv-database staan {{ $site->residentsWord() }} die hebben aangegeven dat werkgevers hen mogen benaderen. Toegang zit in de pakketten Middel, Groot en Op maat.</p>
             <a href="{{ route('employer.package') }}" class="btn-primary mt-5">Pakket upgraden</a>
         </div>
     @else
@@ -18,7 +18,7 @@
                     @if ($candidate->about)<p class="mt-3 line-clamp-3 text-sm text-ink-700">{{ $candidate->about }}</p>@endif
                     <div class="mt-4 flex gap-2">
                         <a href="{{ route('employer.cvs.download', $candidate) }}" class="btn-secondary py-2">Download cv</a>
-                        <a href="mailto:{{ $candidate->email }}?subject={{ rawurlencode('Je cv op Heel Hardinxveld Werkt') }}" class="btn-ghost py-2">Mail</a>
+                        <a href="mailto:{{ $candidate->email }}?subject={{ rawurlencode('Je cv op '.$site->name) }}" class="btn-ghost py-2">Mail</a>
                     </div>
                 </div>
             @empty
