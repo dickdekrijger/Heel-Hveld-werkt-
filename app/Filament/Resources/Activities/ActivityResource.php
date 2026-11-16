@@ -42,7 +42,7 @@ class ActivityResource extends Resource
             Section::make('Handeling')->columns(3)->schema([
                 TextEntry::make('created_at')->label('Wanneer')->dateTime('d-m-Y H:i:s'),
                 TextEntry::make('event')->label('Handeling')->formatStateUsing(fn ($record) => $record->eventLabel()),
-                TextEntry::make('causer.name')->label('Wie')->placeholder('Systeem'),
+                TextEntry::make('causer.name')->label('Wie')->default(fn (Activity $record) => $record->properties['wie'] ?? 'Systeem'),
                 TextEntry::make('subject_type')->label('Soort')->formatStateUsing(fn ($record) => $record->subjectTypeLabel()),
                 TextEntry::make('description')->label('Waarover')->columnSpan(2),
             ]),
@@ -82,7 +82,7 @@ class ActivityResource extends Resource
             ->columns([
                 TextColumn::make('created_at')->label('Wanneer')->dateTime('d-m-Y H:i')->sortable(),
                 TextColumn::make('event')->label('Handeling')->badge()->color('gray')->formatStateUsing(fn ($record) => $record->eventLabel()),
-                TextColumn::make('causer.name')->label('Wie')->placeholder('Systeem')->searchable(),
+                TextColumn::make('causer.name')->label('Wie')->default(fn (Activity $record) => $record->properties['wie'] ?? 'Systeem')->searchable(),
                 TextColumn::make('subject_type')->label('Soort')->formatStateUsing(fn ($record) => $record->subjectTypeLabel()),
                 TextColumn::make('description')->label('Waarover')->searchable()->wrap()->limit(80),
                 TextColumn::make('properties')->label('Details')->state(fn (Activity $record) => collect(array_keys($record->properties['nieuw'] ?? []))->implode(', ') ?: null)->placeholder('–')->limit(50),

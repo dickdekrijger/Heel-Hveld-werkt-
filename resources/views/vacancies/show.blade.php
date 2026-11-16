@@ -11,7 +11,7 @@
             'description' => (string) $vacancy->descriptionHtml(),
             'datePosted' => $vacancy->published_at?->toDateString(),
             'validThrough' => $vacancy->closes_at?->endOfDay()->toIso8601String(),
-            'employmentType' => match ($vacancy->employment_type->value) { 'fulltime' => 'FULL_TIME', 'parttime' => 'PART_TIME', 'stage' => 'INTERN', default => 'VOLUNTEER' },
+            'employmentType' => match ($vacancy->employment_type->value) { 'fulltime' => 'FULL_TIME', 'parttime', 'bijbaan' => 'PART_TIME', 'tijdelijk' => 'TEMPORARY', 'freelance' => 'CONTRACTOR', 'stage' => 'INTERN', default => 'VOLUNTEER' },
             'hiringOrganization' => array_filter(['@type' => 'Organization', 'name' => $vacancy->company->name, 'sameAs' => $vacancy->company->website]),
             'jobLocation' => ['@type' => 'Place', 'address' => array_filter(['@type' => 'PostalAddress', 'addressLocality' => $vacancy->location, 'postalCode' => $vacancy->postcode ?? $vacancy->company->postcode, 'addressCountry' => 'NL'])],
         ]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>

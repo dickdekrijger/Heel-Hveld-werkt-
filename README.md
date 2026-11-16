@@ -82,7 +82,10 @@ Demo-accounts (alleen buiten productie geseed, wachtwoord `wachtwoord`):
 - Jortt: zet `JORTT_CLIENT_ID`, `JORTT_CLIENT_SECRET` en `JORTT_TRADENAME_ID`. De endpoints volgen de publieke Jortt API v1; test ze eerst met een testadministratie.
 - `php artisan storage:link` voor bedrijfslogo's. Cv's staan privé op de `local`-disk en zijn alleen via geautoriseerde downloads bereikbaar.
 - In productie seedt `db:seed` alleen de sectoren.
-- Migratie van het huidige platform: zet bedrijven, vacatures en accounts over vanuit de oude database. Het historische aantal matches stel je in met `HHW_MATCHES_OFFSET`.
+- Migratie van het huidige platform: zie `tools/legacy-export/` (alleen-lezen export uit de oude backoffice) en
+  `php artisan hhw:import <snapshot.json> --images`. De import bewaart de originele ID's, zet tijdens het inladen
+  events uit (geen alertmails) en maakt werkgeversaccounts voor klanten; zij zetten hun wachtwoord via "Wachtwoord vergeten".
+  De snapshot bevat persoonsgegevens: bewaar hem in `storage/app/private` (genegeerd door git), nooit in de repository.
 
 ## Tests
 
