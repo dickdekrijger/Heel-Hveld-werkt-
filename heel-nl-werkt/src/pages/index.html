@@ -1,0 +1,173 @@
+<!--meta {"title":"Heel NL Werkt: het nationale initiatief voor werk in je eigen gemeente","description":"Heel NL Werkt is een nationaal initiatief: {{aantal-actief}} gemeenten hebben een eigen vacaturebank. Zoek je gemeente en vind banen, bijbanen, stages en vrijwilligerswerk om de hoek.","path":"/","nav":"home","scripts":["gemeenten.js","finder.js","home.js"]} -->
+<section class="bg-soft" style="position: relative; overflow: hidden">
+  <div class="wrap split" style="padding-top: 64px; padding-bottom: 80px; gap: 56px">
+    <div class="stack" style="flex: 999 1 540px; gap: 22px">
+      <p class="kicker">Nationaal initiatief · {{aantal-actief}} gemeenten</p>
+      <h1 class="display">Lokaal talent behouden voor <span class="mark">lokale bedrijven.</span></h1>
+      <p class="lead" style="font-size: 20px; max-width: 580px">Elke gemeente heeft een eigen vacaturebank met banen, bijbanen, stages en vrijwilligerswerk van bedrijven om de hoek. Zoek je gemeente en ga direct naar het werk dichtbij.</p>
+      <div class="stack js-finder" style="gap: 10px; max-width: 680px">
+        <label for="finder-home" style="font-size: 15px; font-weight: 700; color: var(--text)">In welke gemeente zoek je werk?</label>
+        <div class="finder">
+          <input id="finder-home" type="search" autocomplete="off" placeholder="Typ je gemeente, bijv. Gorinchem" aria-describedby="finder-home-hint" aria-controls="finder-home-results">
+          <a class="btn" href="/kaart/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kies op de kaart</a>
+        </div>
+        <span id="finder-home-hint" class="sr-only">Typ minstens twee letters. De resultaten verschijnen onder het zoekveld.</span>
+        <ul class="results" id="finder-home-results" hidden></ul>
+        <div class="card card-sun pad stack js-vote" hidden style="gap: 10px; padding: 20px">
+          <p style="font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--navy)"><span class="js-vote-name"></span> nog niet, wel binnenkort?</p>
+          <p style="color: var(--text)">Laat weten dat je hier een eigen vacaturebank wilt. Hoe meer stemmen, hoe sneller we de gemeente benaderen.</p>
+          <div class="row" style="gap: 10px">
+            <button class="btn btn-sun js-vote-btn" type="button">Ja, dit wil ik hier</button>
+            <a href="/kaart/" class="link-strong">Bekijk vacaturebanken in de buurt →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex: 1 1 420px; position: relative; min-height: 500px">
+      <img src="/assets/img/hnw-fiets.jpg" alt="Een fietser op weg naar werk in de buurt" style="position: absolute; right: 0; top: 0; width: 84%; height: 380px; object-fit: cover">
+      <img src="/assets/img/hnw-bakker.jpg" alt="Een lachende bakkerijmedewerker" style="position: absolute; left: 0; bottom: 0; width: 52%; height: 230px; object-fit: cover; border: 8px solid #FFFFFF">
+      <div class="bg-navy" style="position: absolute; right: 8px; bottom: 40px; width: 220px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1.1">Iedereen doet mee.</span>
+        <span style="font-size: 14px; color: var(--on-navy)">Landelijk gedragen, lokaal verbonden.</span>
+      </div>
+      <span style="position: absolute; left: 24px; top: 28px; transform: rotate(-6deg); background: var(--sun); font-weight: 700; font-size: 15px; padding: 8px 14px">Op fietsafstand</span>
+    </div>
+  </div>
+</section>
+
+<section class="bg-navy" aria-labelledby="nationaal-titel">
+  <div class="wrap row" style="padding-top: 56px; padding-bottom: 56px; gap: 40px; align-items: flex-start">
+    <div class="stack" style="flex: 1 1 380px; gap: 14px">
+      <span class="eyebrow">Een nationaal initiatief</span>
+      <h2 id="nationaal-titel" class="h2">Heel Nederland werkt, in elke gemeente</h2>
+      <p class="lead">Heel NL Werkt is één landelijk initiatief met een eigen vacaturebank in {{aantal-actief}} gemeenten, van Schiermonnikoog tot Vaals. Landelijk gedragen, lokaal uitgevoerd: samen met gemeenten en lokale ondernemers.</p>
+      <a href="/kaart/" class="btn btn-sun" style="align-self: flex-start">Bekijk alle gemeenten op de kaart</a>
+    </div>
+    <ul style="flex: 1 1 420px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px">
+      <li class="stack" style="border: 1px solid #4A6690; padding: 20px; gap: 4px"><b style="font-family: var(--serif); font-size: 40px; line-height: 1">{{aantal-actief}}</b><span style="color: var(--on-navy)">gemeenten met een eigen vacaturebank</span></li>
+      <li class="stack" style="border: 1px solid #4A6690; padding: 20px; gap: 4px"><b style="font-family: var(--serif); font-size: 40px; line-height: 1">{{aantal-bedrijven}}</b><span style="color: var(--on-navy)">lokale bedrijven doen al mee</span></li>
+      <li class="stack" style="border: 1px solid #4A6690; padding: 20px; gap: 4px"><b style="font-family: var(--serif); font-size: 40px; line-height: 1">{{aantal-vacatures}}</b><span style="color: var(--on-navy)">vacatures in de buurt, nu online</span></li>
+      <li class="stack" style="border: 1px solid #4A6690; padding: 20px; gap: 4px"><b style="font-family: var(--serif); font-size: 40px; line-height: 1">{{aantal-niet}}</b><span style="color: var(--on-navy)">gemeenten volgen, met jouw stem</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section stack" style="padding-bottom: 40px; gap: 32px">
+  <h2 class="h2" style="max-width: 760px">Eén vacaturebank per gemeente. Voor iedereen die daar werkt, wil werken of mensen zoekt.</h2>
+  <div class="grid">
+    <a class="photo-card" href="/kaart/">
+      <img src="/assets/img/hnw-fietswerk.jpg" alt="" loading="lazy">
+      <span class="body"><span class="eyebrow">Werkzoekenden</span><span class="title">Werk om de hoek</span><span style="color: var(--text)">Kies je gemeente, bekijk de lokale vacatures en solliciteer rechtstreeks bij de werkgever.</span><span class="link-strong">Vind jouw gemeente →</span></span>
+    </a>
+    <a class="photo-card" href="/werkgevers/">
+      <img src="/assets/img/hnw-kapper.jpg" alt="" loading="lazy">
+      <span class="body"><span class="eyebrow">Werkgevers</span><span class="title">Mensen uit de buurt</span><span style="color: var(--text)">Stages, vrijwilligerswerk en werkervaringsplekken altijd gratis. Vacatures vanaf € 59 per maand, zonder bemiddelingsfee.</span><span class="link-strong">Stel je pakket samen →</span></span>
+    </a>
+    <a class="photo-card" href="/gemeenten/">
+      <img src="/assets/img/hnw-gorinchem.jpg" alt="" loading="lazy">
+      <span class="body"><span class="eyebrow">Gemeenten</span><span class="title">Talent dat blijft</span><span style="color: var(--text)">Jullie vacaturebank staat al klaar. Word partner en maak hem samen met je ondernemers sterker.</span><span class="link-strong">Voor gemeenten →</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="wrap grid" style="padding-top: 48px; padding-bottom: 88px">
+  <a href="/kaart/" class="bg-navy stack" style="padding: 36px; text-decoration: none">
+    <span class="eyebrow">De kaart</span>
+    <span style="font-family: var(--serif); font-weight: 600; font-size: 32px; line-height: 1.15">{{aantal-actief}} gemeenten, elk met een eigen vacaturebank</span>
+    <span style="font-size: 17px; color: var(--on-navy); max-width: 420px">Klik op je gemeente en je gaat direct naar heel…werkt.nl, met alleen werk uit de buurt.</span>
+    <span style="display: flex; justify-content: center; background: #FFFFFF; padding: 16px"><img src="/assets/img/nl-311.svg" alt="Kaart van Nederland met alle aangesloten gemeenten" width="300" height="356" loading="lazy" style="width: 100%; max-width: 300px; height: auto"></span>
+    <span class="btn btn-sun" style="align-self: flex-start">Open de kaart</span>
+  </a>
+  <div class="bg-soft stack" style="padding: 36px; border-top: 4px solid var(--sun); gap: 18px">
+    <span class="eyebrow">Reistijd-rekenhulp</span>
+    <h2 style="font-size: 32px">Hoeveel tijd win je met werk dichtbij?</h2>
+    <label class="field">
+      <span class="sumline">Reistijd nu, enkele reis <output id="r-cur" style="color: var(--navy)">45 min</output></span>
+      <input type="range" id="r-cur-in" min="5" max="120" step="5" value="45">
+    </label>
+    <label class="field">
+      <span class="sumline">Reistijd naar werk in je gemeente <output id="r-near" style="color: var(--navy)">10 min</output></span>
+      <input type="range" id="r-near-in" min="5" max="60" step="5" value="10">
+    </label>
+    <label class="field">
+      <span class="sumline">Werkdagen per week <output id="r-days" style="color: var(--navy)">4</output></span>
+      <input type="range" id="r-days-in" min="1" max="5" step="1" value="4">
+    </label>
+    <div class="row" style="background: #FFFFFF; padding: 20px 22px; align-items: flex-end">
+      <div class="stack" style="gap: 0">
+        <span style="font-family: var(--serif); font-size: 52px; font-weight: 700; line-height: 1; color: var(--navy)"><output id="r-hours">161</output> uur</span>
+        <span class="small">per jaar terug, uitgaande van 46 werkweken</span>
+      </div>
+      <span style="margin-left: auto; font-weight: 600">Dat zijn <output id="r-workdays">20</output> volle werkdagen.</span>
+    </div>
+    <a href="/kaart/" class="btn" style="align-self: flex-start">Vind werk dichtbij</a>
+  </div>
+</section>
+
+<section id="meedoen" class="bg-navy">
+  <div class="wrap split" style="align-items: stretch">
+    <img src="/assets/img/hnw-vrijwilligers.jpg" alt="Vrijwilligers in gesprek tijdens een bijeenkomst" loading="lazy" style="flex: 1 1 420px; max-width: 560px; min-height: 380px; object-fit: cover">
+    <div class="stack" style="padding: 72px 0; gap: 18px">
+      <h2 class="h2">Meedoen kan op veel manieren</h2>
+      <p class="lead">Niet iedereen zoekt meteen een vaste baan. Daarom staan vrijwilligerswerk, werkervaringsplekken en participatieplekken er gewoon tussen.</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-weight: 600">
+        <span style="padding: 14px 16px; border: 1px solid #4A6690">Banen en bijbanen</span>
+        <span style="padding: 14px 16px; border: 1px solid #4A6690">Stages</span>
+        <span style="padding: 14px 16px; border: 1px solid #4A6690">Vrijwilligerswerk</span>
+        <span style="padding: 14px 16px; border: 1px solid #4A6690">Werkervaringsplekken</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section split" style="gap: 40px">
+  <div class="stack" style="flex: 1 1 520px">
+    <span class="eyebrow">Voor werkgevers</span>
+    <h2 class="h2">Werven in je eigen gemeente, vanaf € 59 per maand</h2>
+    <p class="lead">Geen bemiddelingsfee per aanname, gewoon een vast bedrag. Bereik mensen die om de hoek wonen en die blijven.</p>
+    <div class="free-badge"><span class="amount">€ 0</span><span><strong>Altijd gratis:</strong> stages, vrijwilligerswerk en werkervaringsplekken. Ook zonder pakket.</span></div>
+    <img class="photo" src="/assets/img/us-team-tafel.jpg" alt="Een klein team in overleg aan een grote tafel" loading="lazy" style="height: 280px">
+  </div>
+  <div class="card stack" style="flex: 0 1 380px; padding: 28px; position: relative; gap: 12px">
+    <span class="ribbon" style="left: auto; right: 20px; transform: rotate(3deg)">Meest gekozen</span>
+    <span style="font-weight: 700; font-size: 18px">Pakket Middel</span>
+    <span class="price" style="font-size: 44px">€ 159 <span style="font-family: var(--sans); font-size: 16px; font-weight: 500; color: var(--muted)">per maand, excl. btw</span></span>
+    <span style="color: var(--text)">3 tot 10 vacatures online, met cv-database</span>
+    <a href="/werkgevers/#configurator" class="btn" style="min-height: 50px">Stel je pakket samen</a>
+  </div>
+</section>
+
+<section class="bg-soft" style="border-top: 1px solid var(--line)">
+  <div class="wrap stack" style="padding-top: 80px; padding-bottom: 80px; gap: 28px">
+    <div class="row" style="justify-content: space-between; align-items: flex-end">
+      <h2 class="h2">Uit de blog</h2>
+      <a href="/blog/" class="link-strong">Alle artikelen →</a>
+    </div>
+    <div class="grid">
+      <a class="photo-card" href="/blog/waarom-werven-in-je-eigen-gemeente-beter-werkt/">
+        <img src="/assets/img/hnw-bakker2.jpg" alt="" loading="lazy">
+        <span class="body"><span class="small" style="font-weight: 700">Werkgevers · 5 min lezen</span><span class="title">Waarom werven in je eigen gemeente beter werkt</span></span>
+      </a>
+      <div class="photo-card soon">
+        <img src="/assets/img/hnw-vrijwilligers.jpg" alt="" loading="lazy">
+        <span class="body"><span class="small" style="font-weight: 700">Meedoen · binnenkort</span><span class="title">Vrijwilligerswerk als opstap naar een baan</span></span>
+      </div>
+      <div class="photo-card soon">
+        <img src="/assets/img/hnw-markt.jpg" alt="" loading="lazy">
+        <span class="body"><span class="small" style="font-weight: 700">Tips · binnenkort</span><span class="title">Zo schrijf je een vacature die je buren aanspreekt</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top: 88px">
+  <figure style="margin: 0; position: relative">
+    <img class="photo" src="/assets/img/us-utrecht-straat.jpg" alt="Fietsers en voetgangers in een drukke winkelstraat in Utrecht" loading="lazy" style="height: 400px">
+    <figcaption class="bg-navy" style="position: absolute; left: 0; bottom: 0; padding: 10px 16px; font-size: 15px; font-weight: 600">Utrecht · foto: sebastiaan stam via Unsplash</figcaption>
+  </figure>
+</section>
+
+<section id="over" class="wrap stack" style="max-width: 1000px; padding-top: 96px; padding-bottom: 96px; gap: 22px; text-align: center; align-items: center">
+  <p style="font-family: var(--serif); font-size: clamp(26px, 3.4vw, 40px); line-height: 1.25; color: var(--navy)">“Elke gemeente zit vol vakmensen, doeners en denkers. Wij zorgen dat dat talent dichtbij huis aan de slag kan: bij het bedrijf om de hoek, de vereniging in de buurt of de zorg in je eigen dorp of stad.”</p>
+  <span class="eyebrow" style="font-size: 16px">Heel NL Werkt · een nationaal initiatief · onze missie: iedereen doet mee</span>
+</section>

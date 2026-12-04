@@ -1,0 +1,102 @@
+<!--meta {"title":"Kaart: vind de vacaturebank van jouw gemeente | Heel NL Werkt","description":"Klik op je gemeente op de kaart en ga direct naar de lokale vacaturebank. {{aantal-actief}} gemeenten, van Schiermonnikoog tot Vaals.","path":"/kaart/","nav":"kaart","image":"us-giethoorn.jpg","scripts":["gemeenten.js","finder.js","kaart.js"]} -->
+<section class="bg-soft" style="border-bottom: 1px solid var(--line)">
+  <div class="wrap row" style="padding-top: 48px; padding-bottom: 40px; gap: 32px; justify-content: space-between; align-items: flex-end">
+    <div class="stack" style="flex: 1 1 560px; gap: 14px">
+      <p class="kicker">Nationaal initiatief · werk in je eigen gemeente</p>
+      <h1 class="display" style="font-size: clamp(36px, 4.6vw, 56px)">Klik op je gemeente en vind werk om de hoek</h1>
+      <p class="live-stats" aria-label="Nu actief"><span><b>{{aantal-actief}}</b> gemeenten</span><span><b>{{aantal-bedrijven}}</b> bedrijven</span><span><b>{{aantal-vacatures}}</b> vacatures</span></p>
+      <p class="lead" style="max-width: 640px">{{aantal-actief}} gemeenten hebben een eigen vacaturebank. Kies de jouwe op de kaart of zoek hem op, dan ga je direct naar de lokale banen, bijbanen, stages en vrijwilligersplekken.</p>
+    </div>
+    <div class="stack js-finder" data-event="hnw:kies" style="flex: 1 1 380px; max-width: 460px; gap: 10px">
+      <label for="finder-kaart" style="font-weight: 700">Zoek je gemeente</label>
+      <input id="finder-kaart" class="input" type="search" autocomplete="off" placeholder="Bijv. Gorinchem of Zwolle" aria-controls="finder-kaart-results" style="min-height: 56px; font-size: 19px">
+      <ul class="results" id="finder-kaart-results" hidden></ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap row" style="padding-top: 32px; padding-bottom: 64px; gap: 40px; align-items: flex-start">
+  <div class="stack" style="flex: 999 1 560px; min-width: 0; max-width: 720px">
+    <div class="row" role="group" aria-label="Kies een regio" style="gap: 8px" id="regios">
+      <button class="pill" type="button" data-regio="alle" aria-pressed="true">Heel Nederland</button>
+      <button class="pill" type="button" data-regio="N" aria-pressed="false">Noord</button>
+      <button class="pill" type="button" data-regio="O" aria-pressed="false">Oost</button>
+      <button class="pill" type="button" data-regio="Z" aria-pressed="false">Zuid</button>
+      <button class="pill" type="button" data-regio="W" aria-pressed="false">West</button>
+    </div>
+    <div class="map-box">
+      <div class="map-inner" id="map-inner">
+{{kaart-svg}}
+        <div class="map-tip" id="map-tip" hidden role="status"></div>
+        <span class="map-pin" id="map-pin" hidden aria-hidden="true"><b></b><i></i><u></u></span>
+      </div>
+      <div class="map-legend">
+        <span><i style="background: var(--navy)"></i>Eigen vacaturebank</span>
+        <span><i style="background: var(--sun)"></i>Klik om erheen te gaan</span>
+        <span><i style="background: #DCE3EC; border: 1px solid var(--line-strong)"></i>Nog niet aangesloten</span>
+      </div>
+    </div>
+  </div>
+
+  <aside class="stack" style="flex: 1 1 320px; min-width: 0; gap: 20px">
+    <div class="card card-top pad stack" id="uitleg" style="gap: 18px">
+      <h2 style="font-size: 26px">Zo werkt het</h2>
+      <ol class="steps">
+        <li><b>1</b><span>Klik op je gemeente op de kaart, of zoek hem op.</span></li>
+        <li><b>2</b><span>Je gaat naar de vacaturebank van jouw gemeente, zoals heelgorinchemwerkt.nl.</span></li>
+        <li><b style="background: var(--sun); color: var(--ink)">3</b><span>Solliciteer rechtstreeks bij het bedrijf om de hoek.</span></li>
+      </ol>
+    </div>
+    <div class="bg-soft stack" id="keuze" hidden style="border-top: 4px solid var(--sun); padding: 24px; gap: 12px" aria-live="polite">
+      <span class="tag tag-white" id="keuze-tag">Nog niet aangesloten</span>
+      <h2 style="font-size: 30px" id="keuze-naam"></h2>
+      <p style="color: var(--text)">Hier is nog geen eigen vacaturebank. Wil je dat die er komt? Stem, dan weten we waar de vraag het grootst is.</p>
+      <div class="row" style="gap: 10px">
+        <button class="btn" type="button" id="keuze-stem">Ja, ik wil dit hier</button>
+        <a href="/gemeenten/#kennismaken" class="link-strong">Ik werk bij deze gemeente →</a>
+      </div>
+      <div class="stack" style="border-top: 1px solid var(--line); padding-top: 12px; gap: 8px">
+        <span class="small" style="font-weight: 700">Wel een vacaturebank in de buurt</span>
+        <ul class="results" id="keuze-buren"></ul>
+      </div>
+      <button type="button" id="keuze-sluit" style="align-self: flex-start; border: 0; background: none; padding: 8px 0; color: var(--muted); text-decoration: underline; cursor: pointer">Sluiten</button>
+    </div>
+    <div class="row" style="gap: 28px; align-items: stretch">
+      <div class="stat"><b>{{aantal-actief}}</b><span>gemeenten met eigen vacaturebank</span></div>
+      <div class="stat" style="border-left-color: var(--sun)"><b>{{aantal-niet}}</b><span>komen eraan, met jouw stem</span></div>
+    </div>
+  </aside>
+</section>
+
+<section class="wrap stack" style="padding-bottom: 72px; gap: 24px">
+  <div class="stack" style="gap: 8px">
+    <h2 style="font-size: 36px">Van Appingedam tot Maastricht</h2>
+    <p class="lead" style="max-width: 680px">Grote stad of klein dorp: overal werken mensen het liefst dicht bij huis. Drie voorbeelden uit het netwerk.</p>
+  </div>
+  <div class="grid">
+    <a class="photo-card" href="https://heeleemsdeltawerkt.nl">
+      <img src="/assets/img/us-appingedam.jpg" alt="Huizen langs het water in Appingedam" loading="lazy" style="height: 240px">
+      <span class="body"><span class="eyebrow">Appingedam · Eemsdelta</span><span class="title">Heel Eemsdelta Werkt</span><span class="link-strong">Naar heeleemsdeltawerkt.nl ↗</span></span>
+    </a>
+    <a class="photo-card" href="https://heelsteenwijkerlandwerkt.nl">
+      <img src="/assets/img/us-giethoorn.jpg" alt="Rieten daken en een bruggetje over de gracht in Giethoorn" loading="lazy" style="height: 240px">
+      <span class="body"><span class="eyebrow">Giethoorn · Steenwijkerland</span><span class="title">Heel Steenwijkerland Werkt</span><span class="link-strong">Naar heelsteenwijkerlandwerkt.nl ↗</span></span>
+    </a>
+    <a class="photo-card" href="https://heelmaastrichtwerkt.nl">
+      <img src="/assets/img/us-fietsers-maastricht.jpg" alt="Twee fietsers in een straat in Maastricht" loading="lazy" style="height: 240px">
+      <span class="body"><span class="eyebrow">Maastricht</span><span class="title">Heel Maastricht Werkt</span><span class="link-strong">Naar heelmaastrichtwerkt.nl ↗</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="az" class="bg-soft" style="border-top: 1px solid var(--line)">
+  <div class="wrap stack" style="padding-top: 56px; padding-bottom: 80px; gap: 20px">
+    <div class="row" style="justify-content: space-between; align-items: flex-end">
+      <h2 style="font-size: 36px">Alle vacaturebanken van A tot Z</h2>
+      <span style="color: var(--text)" id="az-telling" aria-live="polite"></span>
+    </div>
+    <div class="letters" role="group" aria-label="Kies een letter" id="letters"></div>
+    <ul class="az" id="az-lijst"></ul>
+    <noscript><p>Zet JavaScript aan om de lijst te zien, of klik op een gemeente op de kaart.</p></noscript>
+  </div>
+</section>
