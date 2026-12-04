@@ -280,7 +280,7 @@
 ["Uitgeest", "Uitgeest", 284, 348, "West", "heeluitgeestwerkt.nl"],
 ["Uithoorn", "Uithoorn", 297, 446, "West", "heeluithoornwerkt.nl"],
 ["Urk", "Urk", 470, 300, "Oost", "heelurkwerkt.nl"],
-["Utrecht", "Utrecht", 356, 495, "West", "heelutrechtwerkt.nl"],
+["Utrecht", "Utrecht", 356, 495, "West", null],
 ["Utrechtse Heuvelrug", "Utrechtse Heuvelrug", 421, 514, "West", "heelutrechtseheuvelrugwerkt.nl"],
 ["Vaals", "Vaals", 543, 940, "Zuid", "heelvaalswerkt.nl"],
 ["Valkenburg aan de Geul", "Valkenburg aan de Geul", 511, 911, "Zuid", "heelvalkenburgwerkt.nl"],
