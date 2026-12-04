@@ -1,0 +1,142 @@
+<!--meta {"title":"Voor gemeenten: houd talent aan het werk in je gemeente | Heel NL Werkt","description":"Heel NL Werkt is een landelijk initiatief met een eigen vacaturebank in {{aantal-actief}} gemeenten. Word partner en maak hem samen met je lokale ondernemers sterker.","path":"/gemeenten/","nav":"gemeenten","image":"hnw-gorinchem.jpg","scripts":["gemeenten-pagina.js"]} -->
+<section class="bg-soft" style="border-bottom: 1px solid var(--line)">
+  <div class="wrap split" style="align-items: stretch">
+    <div class="stack" style="flex: 999 1 520px; padding: 72px 0; gap: 20px">
+      <span class="kicker">Voor gemeenten · landelijk initiatief</span>
+      <h1 class="display" style="font-size: clamp(38px, 4.8vw, 60px)">Houd talent in je gemeente aan het werk</h1>
+      <p class="lead" style="font-size: 20px; max-width: 580px">Heel NL Werkt is een landelijk initiatief, actief in {{aantal-actief}} gemeenten. Grote kans dat jullie vacaturebank al klaarstaat. Word partner en maak hem samen met je lokale ondernemers sterker. Wij bouwen en onderhouden het, jullie verbinden het met wat er al is: van werkplein tot vrijwilligerscentrale.</p>
+      <div class="row" style="gap: 12px">
+        <a href="#preview" class="btn" style="min-height: 52px; font-size: 17px">Bekijk jullie vacaturebank</a>
+        <a href="/kaart/" class="link-strong" style="padding: 0 8px">Zoek je gemeente op de kaart →</a>
+        <a href="#kennismaken" class="btn btn-ghost" style="min-height: 52px; font-size: 17px">Plan een kennismaking</a>
+      </div>
+    </div>
+    <div style="flex: 1 1 380px; max-width: 480px; position: relative; min-height: 420px">
+      <img src="/assets/img/hnw-gorinchem.jpg" alt="De Lingehaven in Gorinchem" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+      <a href="https://heelgorinchemwerkt.nl" style="position: absolute; left: -24px; bottom: 32px; background: #FFFFFF; border-left: 6px solid var(--navy); padding: 18px 22px; box-shadow: 0 16px 32px -20px rgba(26,36,51,0.5); display: flex; flex-direction: column; gap: 2px; text-decoration: none">
+        <span class="small" style="font-size: 13px; font-weight: 700">heelgorinchemwerkt.nl</span>
+        <span style="font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--navy)">Heel Gorinchem Werkt</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap stack" style="padding-top: 80px; padding-bottom: 40px; gap: 28px">
+  <h2 class="h2" style="max-width: 720px">Wat partnerschap jullie gemeente oplevert</h2>
+  <div class="grid" style="gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr))">
+    <div class="card stack" style="padding: 24px; gap: 10px"><strong style="font-family: var(--serif); font-size: 21px; color: var(--navy)">Een eigen domein</strong><span style="color: var(--text)">heel[jouwgemeente]werkt.nl, met jullie naam en kleur.</span></div>
+    <div class="card stack" style="padding: 24px; gap: 10px"><strong style="font-family: var(--serif); font-size: 21px; color: var(--navy)">Alle lokale vacatures</strong><span style="color: var(--text)">Banen, bijbanen, stages en vrijwilligerswerk van bedrijven uit jullie gemeente.</span></div>
+    <div class="card stack" style="padding: 24px; gap: 10px"><strong style="font-family: var(--serif); font-size: 21px; color: var(--navy)">Meedoen-module</strong><span style="color: var(--text)">Aanvragen voor vrijwilligerswerk, werkervarings- en participatieplekken komen rechtstreeks bij de gemeente binnen.</span></div>
+    <div class="card stack" style="padding: 24px; gap: 10px"><strong style="font-family: var(--serif); font-size: 21px; color: var(--navy)">Werk op fietsafstand</strong><span style="color: var(--text)">Inwoners zoeken op postcode en reistijd, met kaartweergave.</span></div>
+    <div class="card stack" style="padding: 24px; gap: 10px"><strong style="font-family: var(--serif); font-size: 21px; color: var(--navy)">Alerts zonder account</strong><span style="color: var(--text)">Nieuwe vacatures direct of wekelijks in de mail, afmelden met één klik.</span></div>
+    <div class="card stack" style="padding: 24px; gap: 10px"><strong style="font-family: var(--serif); font-size: 21px; color: var(--navy)">Onderdeel van een landelijk netwerk</strong><span style="color: var(--text)">Eén aanpak in {{aantal-actief}} gemeenten: jullie profiteren van wat elders werkt.</span></div>
+  </div>
+</section>
+
+<section id="preview" class="wrap row" style="padding-top: 48px; padding-bottom: 80px; gap: 32px; align-items: flex-start">
+  <div class="stack" style="flex: 1 1 340px; min-width: 0; gap: 20px">
+    <span class="eyebrow">Live preview</span>
+    <h2 style="font-size: 36px">Zo ziet jullie vacaturebank eruit</h2>
+    <label class="field" style="font-weight: 700">Naam van je gemeente<input class="input" id="p-gem" value="Dordrecht" autocomplete="off"></label>
+    <fieldset style="border: 0; margin: 0; padding: 0" class="stack">
+      <legend style="font-weight: 700; padding-bottom: 8px">Soort plaats</legend>
+      <div class="row" style="gap: 8px" id="p-kinds">
+        <button class="pill" type="button" data-kind="dorp" aria-pressed="false">Dorp</button>
+        <button class="pill" type="button" data-kind="stad" aria-pressed="true">Stad</button>
+        <button class="pill" type="button" data-kind="gemeente" aria-pressed="false">Gemeente</button>
+        <button class="pill" type="button" data-kind="eiland" aria-pressed="false">Eiland</button>
+      </div>
+    </fieldset>
+    <fieldset style="border: 0; margin: 0; padding: 0" class="stack">
+      <legend style="font-weight: 700; padding-bottom: 8px">Kleur uit jullie huisstijl</legend>
+      <div class="swatches" id="p-colors">
+        <button type="button" data-c="#22416F" aria-label="Marine" aria-pressed="true" style="background: #22416F"></button>
+        <button type="button" data-c="#D20929" aria-label="Rood" aria-pressed="false" style="background: #D20929"></button>
+        <button type="button" data-c="#1F6B4A" aria-label="Groen" aria-pressed="false" style="background: #1F6B4A"></button>
+        <button type="button" data-c="#C2571A" aria-label="Oranje" aria-pressed="false" style="background: #C2571A"></button>
+        <button type="button" data-c="#5B2B8C" aria-label="Paars" aria-pressed="false" style="background: #5B2B8C"></button>
+        <button type="button" data-c="#1B5E6B" aria-label="Petrol" aria-pressed="false" style="background: #1B5E6B"></button>
+      </div>
+    </fieldset>
+    <p class="small">Teksten passen zich vanzelf aan: “ons dorp” of “onze stad”, “dorpsgenoten” of “stadsgenoten”.</p>
+  </div>
+  <div class="browser" style="flex: 999 1 560px; min-width: 0" aria-live="polite">
+    <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url" id="p-domain">heeldordrechtwerkt.nl</span></div>
+    <div class="row" style="justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--chip)">
+      <span class="row" style="gap: 10px"><span id="p-swatch" style="width: 34px; height: 34px; background: #22416F"></span><strong style="font-size: 18px" id="p-site">Heel Dordrecht Werkt</strong></span>
+      <span class="small">Vacatures · Bedrijven · Meedoen</span>
+    </div>
+    <div class="stack" style="padding: 40px 28px; gap: 14px; background: linear-gradient(180deg, #FFFFFF, #F7F9FB)">
+      <span style="font-size: 14px; font-weight: 700" id="p-for">Voor en door Dordrecht</span>
+      <span style="font-size: clamp(28px, 3vw, 38px); font-weight: 700; line-height: 1.1">Werk vinden, dicht bij huis</span>
+      <span style="color: var(--text)" id="p-text">Alle banen, bijbanen, stages en vrijwilligerswerk uit onze stad op één plek.</span>
+      <span class="row" style="gap: 0; max-width: 460px; border: 1px solid var(--line)"><span style="flex: 1; padding: 12px 14px; color: var(--muted); background: #FFFFFF">Zoek een vacature…</span><span id="p-btn" style="padding: 12px 18px; background: #22416F; color: #FFFFFF; font-weight: 700">Zoeken</span></span>
+      <span class="small" id="p-res">Stadsgenoten aan de slag bij het bedrijf om de hoek.</span>
+    </div>
+  </div>
+</section>
+
+<section class="bg-navy">
+  <div class="wrap stack" style="padding-top: 80px; padding-bottom: 80px; gap: 32px">
+    <h2 class="h2">De gemeente en haar ondernemers</h2>
+    <img class="photo" src="/assets/img/us-overleg.jpg" alt="Een overleg aan tafel tussen vier collega's" loading="lazy" style="height: 340px">
+    <div class="grid">
+      <div class="stack" style="border: 1px solid #4A6690; padding: 28px; gap: 12px">
+        <strong class="eyebrow">Wat wij doen</strong>
+        <ul class="stack" style="margin: 0; padding-left: 20px; gap: 8px; line-height: 1.5">
+          <li>Vacaturebank bouwen, hosten en onderhouden</li>
+          <li>Lokale bedrijven benaderen en hun pagina's klaarzetten</li>
+          <li>Vacatures snel en zichtbaar online zetten</li>
+          <li>Vacature-alerts, matching op fietsafstand en de backoffice</li>
+        </ul>
+      </div>
+      <div class="stack" style="border: 1px solid #4A6690; padding: 28px; gap: 12px">
+        <strong class="eyebrow">Wat de gemeente doet</strong>
+        <ul class="stack" style="margin: 0; padding-left: 20px; gap: 8px; line-height: 1.5">
+          <li>De vacaturebank steunen en zichtbaar maken bij inwoners</li>
+          <li>Verbinden met werkplein, vrijwilligerscentrale en ondernemersverenigingen</li>
+          <li>Meedoen-aanvragen ontvangen: vrijwilligerswerk, werkervarings- en participatieplekken</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kennismaken" class="wrap stack" style="max-width: 900px; padding-top: 80px; padding-bottom: 96px; gap: 20px">
+  <h2 class="h2">Plan een kennismaking</h2>
+  <div class="progress" id="k-progress"><span class="done">1. Over jou</span><span>2. Onderwerpen</span><span>3. Moment</span></div>
+  <form class="card stack js-form" data-type="kennismaking" id="k-form" style="padding: 32px; gap: 16px">
+    <div class="js-step js-hide-after grid" data-step="1" style="gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))">
+      <label class="field">Gemeente<input class="input" name="gemeente" id="k-gem" required></label>
+      <label class="field">Je naam<input class="input" name="naam" required autocomplete="name"></label>
+      <label class="field">Functie<input class="input" name="functie" placeholder="Bijv. beleidsadviseur economie"></label>
+      <label class="field">E-mailadres<input class="input" name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <fieldset class="js-step js-hide-after stack" data-step="2" hidden style="border: 0; margin: 0; padding: 0; gap: 10px">
+      <legend style="font-weight: 700; font-size: 18px; padding-bottom: 10px">Waar wil je het over hebben?</legend>
+      <label class="check card" style="padding: 12px 16px"><input type="checkbox" name="onderwerpen" value="vacaturebank" checked> Een vacaturebank voor onze gemeente</label>
+      <label class="check card" style="padding: 12px 16px"><input type="checkbox" name="onderwerpen" value="meedoen"> De meedoen-module (vrijwilligerswerk en participatie)</label>
+      <label class="check card" style="padding: 12px 16px"><input type="checkbox" name="onderwerpen" value="ondernemers"> Samenwerken met ondernemersverenigingen</label>
+      <label class="check card" style="padding: 12px 16px"><input type="checkbox" name="onderwerpen" value="werkplein"> Koppeling met werkplein of re-integratie</label>
+    </fieldset>
+    <fieldset class="js-step js-hide-after stack" data-step="3" hidden style="border: 0; margin: 0; padding: 0; gap: 10px">
+      <legend style="font-weight: 700; font-size: 18px; padding-bottom: 10px">Wanneer schikt het?</legend>
+      <div class="grid" style="gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))">
+        <label class="check card" style="padding: 12px 16px"><input type="radio" name="moment" value="di-ochtend" checked> Di ochtend</label>
+        <label class="check card" style="padding: 12px 16px"><input type="radio" name="moment" value="di-middag"> Di middag</label>
+        <label class="check card" style="padding: 12px 16px"><input type="radio" name="moment" value="wo-ochtend"> Wo ochtend</label>
+        <label class="check card" style="padding: 12px 16px"><input type="radio" name="moment" value="do-ochtend"> Do ochtend</label>
+        <label class="check card" style="padding: 12px 16px"><input type="radio" name="moment" value="do-middag"> Do middag</label>
+        <label class="check card" style="padding: 12px 16px"><input type="radio" name="moment" value="vr-ochtend"> Vr ochtend</label>
+      </div>
+      <label class="check" style="padding-top: 6px"><input type="checkbox" name="online" value="ja" checked> Online via Teams is prima</label>
+    </fieldset>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row js-hide-after" style="justify-content: space-between">
+      <button class="btn btn-ghost" type="button" id="k-back" disabled>Terug</button>
+      <button class="btn" type="button" id="k-next">Volgende</button>
+      <button class="btn" type="submit" id="k-submit" hidden>Verstuur</button>
+    </div>
+    <p class="form-msg" role="status" hidden style="font-size: 18px"></p>
+  </form>
+</section>

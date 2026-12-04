@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "heel-nl-werkt",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "account_id": "4fa2788c1a42218070c41d5da8f3be9d",
+  // De site wordt in de Worker meegebundeld (zie build.mjs): tekstbestanden als Text, foto's en fonts als Data.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.xml", "**/*.txt", "**/*.svg"], "fallthrough": true },
+    { "type": "Data", "globs": ["**/*.jpg", "**/*.png", "**/*.woff2"], "fallthrough": true }
+  ],
+  "find_additional_modules": false,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "heel-nl-werkt", "database_id": "ec017f9c-9dc4-4f07-94ea-064a652a72ca" }
+  ],
+  // Elke 5 minuten 20 vacaturebanken: alle aantallen zijn zo binnen anderhalf uur ververst.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability": { "enabled": true }
+}

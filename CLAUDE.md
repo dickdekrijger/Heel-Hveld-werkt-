@@ -18,3 +18,6 @@ Laravel 13 + Livewire 4 + Filament 5 (backoffice op /beheer) + Tailwind CSS 4 (V
 ## Controleren
 - `php artisan test` en `vendor/bin/pint --test` moeten groen zijn.
 - Na wijzigingen in views of CSS: `npm run build`.
+
+## Landelijke site (map `heel-nl-werkt/`)
+Losse statische site voor heelnlwerkt.nl (kaart met doorlinks naar alle lokale vacaturebanken), los van de Laravel-app. Draait als Cloudflare Worker met D1. Zie `heel-nl-werkt/README.md`. Controleren: `cd heel-nl-werkt && npm test`.
