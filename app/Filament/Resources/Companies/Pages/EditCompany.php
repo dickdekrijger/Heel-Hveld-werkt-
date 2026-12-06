@@ -61,6 +61,7 @@ class EditCompany extends EditRecord
             ActionGroup::make([
                 CompanyResource::testMailAction(),
                 CompanyResource::inviteAction(),
+                CompanyResource::prepareClaimAction(),
                 Action::make('preview')->label('Voorbeeld')->icon(Heroicon::OutlinedEye)
                     ->url(fn () => $this->record->site?->url('/bedrijven/'.$this->record->slug), shouldOpenInNewTab: true),
                 DeleteAction::make(),

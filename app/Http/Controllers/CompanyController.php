@@ -26,10 +26,12 @@ class CompanyController extends Controller
     public function show(Request $request, Company $company): View
     {
         $user = $request->user();
-        abort_unless($company->isListed() || $user?->isAdmin() || $user?->company_id === $company->id, 404);
+        $claimable = ! $company->isListed() && $company->isClaimable();
+        abort_unless($company->isListed() || $claimable || $user?->isAdmin() || $user?->company_id === $company->id, 404);
 
         return view('companies.show', [
             'company' => $company->load('sector'),
+            'claimable' => $claimable,
             'vacancies' => $company->liveVacancies()->with('company')->latest('published_at')->get(),
             'isFollowing' => $user ? $user->followedCompanies()->whereKey($company->id)->exists() : false,
             'followers' => $company->followers()->count(),

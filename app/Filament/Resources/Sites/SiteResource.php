@@ -60,6 +60,8 @@ class SiteResource extends Resource
                             ->helperText('Bepaalt teksten als "uit ons dorp" of "uit onze stad".'),
                         TextInput::make('gtm_id')->label('Google Tag Manager-ID')->placeholder('GTM-XXXXXXX'),
                         Toggle::make('is_active')->label('Actief')->default(true)->helperText('Inactieve sites vallen terug op de standaardsite.'),
+                        Toggle::make('claimable_pages')->label('Klaargezette bedrijfspagina\'s tonen')->default(false)
+                            ->helperText('Aan = pagina\'s die we voor bedrijven klaarzetten staan tijdelijk online, met de melding dat het bedrijf nog niet meedoet. Ze komen niet in het bedrijvenoverzicht en niet in Google.'),
                     ]),
                     Section::make('Contact')->columns(2)->schema([
                         TextInput::make('email')->label('E-mailadres')->email(),

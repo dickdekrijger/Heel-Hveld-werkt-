@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\EmployerRegistrationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\CompanyClaimController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\Employer;
 use App\Http\Controllers\EmployerOptOutController;
@@ -36,6 +37,16 @@ Route::middleware('site.scope')->group(function () {
     Route::get('/bedrijven/{company}', [CompanyController::class, 'show'])->name('companies.show');
     Route::post('/bedrijven/{company}/volgen', [CompanyController::class, 'toggleFollow'])
         ->middleware('auth')->name('companies.follow');
+
+    // Klaargezette pagina's: link aanvragen (naar het bekende adres), overnemen of weghalen
+    Route::post('/bedrijven/{company}/link', [CompanyClaimController::class, 'requestLink'])
+        ->middleware('throttle:3,10')->name('companies.claim-link');
+    Route::middleware('signed:relative')->group(function () {
+        Route::get('/bedrijven/{company}/overnemen', [CompanyClaimController::class, 'edit'])->name('companies.claim');
+        Route::post('/bedrijven/{company}/overnemen', [CompanyClaimController::class, 'update'])->middleware('throttle:10,1');
+        Route::get('/bedrijven/{company}/weghalen', [CompanyClaimController::class, 'confirmRemove'])->name('companies.remove');
+        Route::post('/bedrijven/{company}/weghalen', [CompanyClaimController::class, 'remove']);
+    });
 
     Route::get('/meedoen', [ParticipationController::class, 'show'])->name('participate');
     Route::post('/meedoen/aanvraag', [ParticipationController::class, 'store'])
