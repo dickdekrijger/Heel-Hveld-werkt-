@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null, 'bare' => false])
+@props(['title' => null, 'description' => null, 'bare' => false, 'noindex' => false])
 <!DOCTYPE html>
 <html lang="nl" class="h-full scroll-smooth">
 <head>
@@ -7,6 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ? $title.' | '.$site->name : $site->name.' | Vind jouw volgende baan' }}</title>
     <meta name="description" content="{{ $description ?? $site->text('footer_text') }}">
+    @if ($noindex)<meta name="robots" content="noindex, follow">@endif
     <meta property="og:site_name" content="{{ $site->name }}">
     <meta property="og:title" content="{{ $title ?? 'Werk vinden, dicht bij huis' }}">
     <meta property="og:description" content="{{ $description ?? $site->text('home_intro') }}">

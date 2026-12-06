@@ -147,6 +147,7 @@ class CompanyResource extends Resource
                 IconColumn::make('invited_at')->label('Uitgenodigd')->boolean(fn ($record) => $record->invited_at !== null)->tooltip(fn ($record) => $record->invited_at?->format('d-m-Y H:i'))->toggleable(),
                 IconColumn::make('mail_refused_at')->label('Mail geweigerd')->boolean(fn ($record) => $record->mail_refused_at !== null)->trueColor('danger')->falseIcon(null)->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('crm_status')->label('Opvolging')->badge()->formatStateUsing(fn (CrmStatus $state) => $state->label())->color(fn (CrmStatus $state) => $state->color())->sortable(),
+                TextColumn::make('claim_expires_at')->label('Klaargezet tot')->date('d-m-Y')->placeholder('–')->sortable()->toggleable(),
                 IconColumn::make('is_verified')->label('Geverifieerd')->boolean()->sortable(),
                 IconColumn::make('users_count')->label('Aangemeld')->boolean(fn ($record) => $record->users_count > 0)->tooltip('Heeft een account op het werkgeversportaal'),
             ])
@@ -160,6 +161,7 @@ class CompanyResource extends Resource
                 TernaryFilter::make('is_free')->label('Gratis'),
                 SelectFilter::make('origin')->label('Herkomst')->options(collect(CompanyOrigin::cases())->mapWithKeys(fn ($o) => [$o->value => $o->label()])),
                 Filter::make('not_invited')->label('Nog niet uitgenodigd')->toggle()->query(fn ($query) => $query->whereNull('invited_at')->whereNull('mail_refused_at')),
+                Filter::make('claim_page')->label('Pagina klaargezet')->toggle()->query(fn ($query) => $query->whereNotNull('claim_expires_at')),
                 Filter::make('mail_refused')->label('Mail geweigerd')->toggle()->query(fn ($query) => $query->whereNotNull('mail_refused_at')),
                 TrashedFilter::make(),
             ])
@@ -170,6 +172,7 @@ class CompanyResource extends Resource
                         ->url(fn (Company $record) => $record->site?->url('/bedrijven/'.$record->slug), shouldOpenInNewTab: true),
                     static::testMailAction(),
                     static::inviteAction(),
+                    static::prepareClaimAction(),
                 ]),
             ])
             ->toolbarActions([
@@ -186,6 +189,13 @@ class CompanyResource extends Resource
                                 }
                             }
                             Notification::make()->title("{$sent} uitnodigingen verstuurd")->success()->send();
+                        })->deselectRecordsAfterCompletion(),
+                    BulkAction::make('prepareClaim')->label('Pagina klaarzetten ('.Company::CLAIM_DAYS.' dagen)')->icon(Heroicon::OutlinedClock)
+                        ->requiresConfirmation()
+                        ->modalDescription('De pagina staat tijdelijk online met de melding dat het bedrijf nog niet meedoet, alleen als de site klaargezette pagina\'s toont. Bedrijven met een pakket, een account of een afmelding worden overgeslagen.')
+                        ->action(function (Collection $records) {
+                            $done = $records->filter(fn (Company $company) => ! $company->hasAccount() && app(CompanyCrm::class)->prepareClaimPage($company))->count();
+                            Notification::make()->title("{$done} pagina's klaargezet")->success()->send();
                         })->deselectRecordsAfterCompletion(),
                     DeleteBulkAction::make(),
                     RestoreBulkAction::make(),
@@ -212,6 +222,20 @@ class CompanyResource extends Resource
             ->action(function (Company $record) {
                 app(CompanyCrm::class)->invite($record);
                 Notification::make()->title('Uitnodiging verstuurd')->success()->send();
+            });
+    }
+
+    public static function prepareClaimAction(): Action
+    {
+        return Action::make('prepareClaim')->label('Pagina klaarzetten')->icon(Heroicon::OutlinedClock)
+            ->requiresConfirmation()
+            ->modalHeading(fn (Company $record) => "Pagina van {$record->name} klaarzetten")
+            ->modalDescription(fn (Company $record) => 'De pagina staat '.Company::CLAIM_DAYS.' dagen online met de melding dat het bedrijf nog niet meedoet, en verdwijnt daarna vanzelf. '
+                .($record->site?->claimable_pages ? '' : 'Let op: deze site toont klaargezette pagina\'s nog niet.'))
+            ->visible(fn (Company $record) => $record->package === null && $record->claimed_at === null && $record->mail_refused_at === null && ($record->users_count ?? $record->users()->count()) === 0)
+            ->action(function (Company $record) {
+                app(CompanyCrm::class)->prepareClaimPage($record);
+                Notification::make()->title('Pagina klaargezet tot '.$record->claim_expires_at->format('d-m-Y'))->success()->send();
             });
     }
 

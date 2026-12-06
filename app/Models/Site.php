@@ -44,7 +44,7 @@ class Site extends Model
         'name', 'domain', 'municipality', 'province', 'place_kind', 'gtm_id', 'email', 'mail_from',
         'phone', 'street', 'postcode', 'city', 'walk_in_hours', 'municipality_contact', 'brand_color',
         'logo_path', 'favicon_path', 'coat_of_arms_path', 'photos', 'texts', 'partners',
-        'jortt_tradename', 'jortt_tradename_id', 'is_active',
+        'jortt_tradename', 'jortt_tradename_id', 'is_active', 'claimable_pages',
     ];
 
     protected function casts(): array
@@ -54,6 +54,7 @@ class Site extends Model
             'texts' => 'array',
             'partners' => 'array',
             'is_active' => 'boolean',
+            'claimable_pages' => 'boolean',
         ];
     }
 

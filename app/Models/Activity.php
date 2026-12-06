@@ -22,6 +22,8 @@ class Activity extends Model
         'status' => 'Status gewijzigd',
         'pakket' => 'Pakket gewijzigd',
         'gefactureerd' => 'Gefactureerd',
+        'klaargezet' => 'Pagina klaargezet',
+        'overgenomen' => 'Pagina overgenomen',
     ];
 
     protected $fillable = ['causer_id', 'event', 'subject_type', 'subject_id', 'description', 'properties', 'ip_address', 'user_agent', 'created_at'];

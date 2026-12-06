@@ -45,7 +45,7 @@ class VacancySearchTest extends TestCase
         Vacancy::factory()->create(['title' => 'Metselaar', 'sector_id' => $bouw->id]);
         Vacancy::factory()->create(['title' => 'Kapper']);
 
-        $this->get('/vacatures?sector=bouw-infra')->assertOk()->assertSee('Metselaar')->assertDontSee('Kapper');
+        $this->get('/vacatures?sector=bouw-infra')->assertOk()->assertSee('Metselaar')->assertDontSee('/vacatures/kapper', false); // op de link, want een verzonnen bedrijfsnaam kan "Kapper…" bevatten
     }
 
     public function test_filters_by_cycling_time_from_postcode(): void

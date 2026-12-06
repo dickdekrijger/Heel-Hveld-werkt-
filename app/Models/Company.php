@@ -17,11 +17,24 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
 class Company extends Model
 {
     use BelongsToSite, HasFactory, HasUniqueSlug, LogsActivity, SoftDeletes;
+
+    /** Zo lang staat een klaargezette pagina online voordat hij verdwijnt. */
+    public const CLAIM_DAYS = 30;
+
+    /** Zoveel dagen voor het verdwijnen krijgt het bedrijf één herinnering. */
+    public const CLAIM_REMIND_DAYS = 7;
+
+    /** Zo lang werkt een link om de pagina over te nemen of weg te halen. */
+    public const CLAIM_LINK_DAYS = 60;
+
+    /** Gelijk aan de standaardwaarde in de database, zodat ook een net aangemaakt model klopt. */
+    protected $attributes = ['is_active' => true];
 
     protected $fillable = [
         'name', 'slug', 'sector_id', 'kvk_number', 'email', 'phone', 'website',
@@ -29,6 +42,7 @@ class Company extends Model
         'logo_path', 'package', 'package_started_at', 'is_active', 'site_id', 'crm_status', 'origin',
         'is_verified', 'is_free', 'invited_at', 'mail_refused_at', 'last_mailed_at', 'billing_street',
         'billing_postcode', 'billing_city', 'invoice_email', 'board_position', 'jortt_customer_id',
+        'claim_expires_at', 'claim_reminded_at', 'claimed_at',
     ];
 
     protected function casts(): array
@@ -44,6 +58,9 @@ class Company extends Model
             'invited_at' => 'datetime',
             'mail_refused_at' => 'datetime',
             'last_mailed_at' => 'datetime',
+            'claim_expires_at' => 'datetime',
+            'claim_reminded_at' => 'datetime',
+            'claimed_at' => 'datetime',
             'latitude' => 'float',
             'longitude' => 'float',
         ];
@@ -98,6 +115,56 @@ class Company extends Model
     public function isListed(): bool
     {
         return $this->is_active && $this->is_verified && $this->package !== null && ! $this->trashed();
+    }
+
+    /**
+     * Klaargezette pagina: door ons gemaakt, nog zonder pakket, tijdelijk online
+     * zolang de site dit toestaat. Toont alleen naam, plaats, sector en website.
+     */
+    public function scopeClaimable(Builder $query): void
+    {
+        $query->where('companies.is_active', true)
+            ->whereNull('companies.package')
+            ->whereNull('companies.claimed_at')
+            ->whereNull('companies.mail_refused_at')
+            ->where('companies.claim_expires_at', '>', now())
+            ->whereIn('companies.site_id', Site::query()->select('id')->where('claimable_pages', true));
+    }
+
+    public function isClaimable(): bool
+    {
+        return $this->is_active
+            && $this->package === null
+            && $this->claimed_at === null
+            && $this->mail_refused_at === null
+            && $this->claim_expires_at?->isFuture()
+            && $this->site?->claimable_pages
+            && ! $this->trashed();
+    }
+
+    /** Hele dagen tot de klaargezette pagina verdwijnt (minimaal 1 zolang hij online staat). */
+    public function claimDaysLeft(): int
+    {
+        return $this->claim_expires_at ? max(1, (int) today()->diffInDays($this->claim_expires_at->copy()->startOfDay(), false)) : 0;
+    }
+
+    /** Persoonlijke link om de pagina over te nemen (account maken), op het domein van de eigen site. */
+    public function claimUrl(): string
+    {
+        return $this->signedSiteUrl('companies.claim');
+    }
+
+    /** Persoonlijke link om de klaargezette pagina weg te halen. */
+    public function removeUrl(): string
+    {
+        return $this->signedSiteUrl('companies.remove');
+    }
+
+    private function signedSiteUrl(string $route): string
+    {
+        $path = URL::temporarySignedRoute($route, now()->addDays(self::CLAIM_LINK_DAYS), ['company' => $this->slug], absolute: false);
+
+        return ($this->site ?? Site::current())->url($path);
     }
 
     public function invoices(): HasMany
