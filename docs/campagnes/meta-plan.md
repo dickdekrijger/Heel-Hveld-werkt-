@@ -67,8 +67,10 @@ Hardinxveld Werkt (sep – nov 2026):**
   5 logo met "Doe mee met je eigen werkplatform", pakketprijs en "Samen aan de
   slag".
 - *B. Welkom-reeks:* 1 "Deze bedrijven uit {Gemeente} doen al mee", 2 – 4
-  "Welkom, {bedrijf}!" met foto en logo van het bedrijf, 5 "Werkgever in
-  {Gemeente}? Doe ook mee". Alleen voor sites met minstens 5 deelnemende
+  "Welkom, {bedrijf}!" met de stadsfoto en het logo van het bedrijf, 5
+  "Werkgever in {Gemeente}? Doe ook mee". De logo's komen van de homepage van
+  de site (deelnemende werkgevers), dus per gemeente automatisch te vullen.
+  Carrousel A toont ze ook op kaart 3 ("Deze werkgevers gingen je voor"). Alleen voor sites met minstens 5 deelnemende
   bedrijven die akkoord zijn met hun logo in een advertentie. Noem geen
   vacatures, anders valt de advertentie onder Werkgelegenheid.
 
@@ -86,6 +88,10 @@ Hardinxveld Werkt (sep – nov 2026):**
 - Het logo van Heel NL Werkt lijkt sterk op het Rijkswapen met lint. Laat
   beoordelen of dat als profielfoto in advertenties kan.
 - Geen gemeentelogo's in advertenties zonder toestemming van die gemeente.
+- Op heelamsterdamwerkt.nl staat bij Philipse & Co B.V. het logo van een ander
+  bedrijf (IBS capital allies). Dat logo is daarom niet in de advertenties
+  gebruikt. Het logo van Gain Automation is erg klein (58 × 66 pixels) en wordt
+  wazig als je het groter maakt.
 - De uitnodigingsmails in het beheer kunnen samen met Meta werken: wie een
   uitnodiging kreeg, ziet daarna de advertentie. Een lijst met e-mailadressen
   uploaden naar Meta mag alleen met een geldige grondslag onder de AVG. Laat
