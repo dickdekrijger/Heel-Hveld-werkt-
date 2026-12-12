@@ -2,6 +2,32 @@
 
 *Versie 12 december 2026 · status: concept, nog niets live gezet*
 
+## Update: eerst alleen werkgevers
+
+Besluit van 12 december 2026: we beginnen **alleen met het werkgeversspoor**.
+Het spoor voor werkzoekenden komt later. Dit gaat voor de rest van dit plan.
+
+- **Geen speciale advertentiecategorie Werkgelegenheid.** De advertenties
+  verkopen een dienst aan ondernemers (je bedrijf aanmelden, gratis stages
+  plaatsen, geen bemiddelingsfee). Ze bieden geen baan aan. Daarom gelden de
+  beperkingen van die categorie niet, en kun je richten op de gemeente zelf
+  (plaats met kleine straal of postcodes), op leeftijd (25 – 65+) en met
+  doelgroepsuggesties (eigenaren van kleine bedrijven, beheerders van
+  bedrijfspagina's).
+- **De grens:** geen vacatures, functietitels, salaris, "solliciteer" of
+  "we zoeken" in de advertentie, en de link gaat naar
+  `/werkgevers/registreren`, niet naar de vacaturelijst. Zodra een advertentie
+  wel een baan aanbiedt, hoort hij in de categorie Werkgelegenheid. Keurt Meta
+  hem toch af of zet Meta hem in die categorie, dan passen we de categorie aan.
+  We gaan dan niet sleutelen aan de tekst om er alsnog onderuit te komen.
+- **Budget per gemeente (alleen werkgevers):** S € 1,50 · M € 2 · L € 3 ·
+  XL € 5 per dag. Golf 1 (41 gemeenten): € 99,50 per dag, € 2.786 per 4 weken.
+  Alle 4 golven samen: **± € 18.500**. De kolom `dagbudget_werkgevers_eur` in
+  de lijst is bijgewerkt.
+- **Facebook-pagina Heel NL Werkt** moet nog gemaakt worden.
+- Het campagnebord met de instellingen, golf 1 en voorbeeldadvertenties
+  (Heel Amsterdam Werkt) staat als ontwerp in Claude.
+
 ## In het kort
 
 - **Wat:** voor alle **337 gemeentesites** op heelnlwerkt.nl/kaart een eigen
