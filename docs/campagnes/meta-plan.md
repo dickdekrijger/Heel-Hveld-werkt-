@@ -50,6 +50,15 @@ de headerfoto van de site, 55% donker. Heel NL Werkt is de afzender
 (paginanaam, "Een initiatief van Heel NL Werkt"). Lichte huiskleuren, zoals
 Teylingen (#d7cb00), krijgen donkere tekst op de knop.
 
+**Tweede variant: Heel {Gemeente} Werkt centraal.** Kop "Heel {Gemeente}
+Werkt", met "Nieuw in {Gemeente}" en "Het nieuwe werkplatform binnen de
+gemeente {Gemeente}". Daaronder het blok "Samen aan de slag" met het logo van
+de gemeente ("De gemeente & haar ondernemers") en het logo van Heel NL Werkt
+("Nationaal initiatief"), zoals op de lokale sites. Gebruik deze variant alleen
+bij gemeenten die schriftelijk hebben ingestemd met hun logo in advertenties.
+Zonder toestemming gebruik je dezelfde opmaak met alleen het logo van Heel NL
+Werkt. Test de variant in golf 1 tegen de drie werkgeversconcepten.
+
 **Gevonden bij het controleren:**
 - Alle sites delen één Google Tag Manager-container (GTM-5P87RPF5). De
   Meta-pixel kan daar één keer in, voor alle sites tegelijk. Een cookiemelding
