@@ -59,6 +59,19 @@ bij gemeenten die schriftelijk hebben ingestemd met hun logo in advertenties.
 Zonder toestemming gebruik je dezelfde opmaak met alleen het logo van Heel NL
 Werkt. Test de variant in golf 1 tegen de drie werkgeversconcepten.
 
+**Carrousels (5 kaarten, 1:1), in de lijn van de eerdere advertenties van Heel
+Hardinxveld Werkt (sep – nov 2026):**
+- *A. Waarom meedoen:* 1 "Ontdek het werkplatform van {Gemeente}" (huiskleur),
+  2 "Personeel nodig? Kijk eens om de hoek" (stadsfoto), 3 "Je bedrijfspagina
+  staat misschien al klaar" (wit), 4 "Wat je krijgt" (huiskleur, met vinkjes),
+  5 logo met "Doe mee met je eigen werkplatform", pakketprijs en "Samen aan de
+  slag".
+- *B. Welkom-reeks:* 1 "Deze bedrijven uit {Gemeente} doen al mee", 2 – 4
+  "Welkom, {bedrijf}!" met foto en logo van het bedrijf, 5 "Werkgever in
+  {Gemeente}? Doe ook mee". Alleen voor sites met minstens 5 deelnemende
+  bedrijven die akkoord zijn met hun logo in een advertentie. Noem geen
+  vacatures, anders valt de advertentie onder Werkgelegenheid.
+
 **Gevonden bij het controleren:**
 - Alle sites delen één Google Tag Manager-container (GTM-5P87RPF5). De
   Meta-pixel kan daar één keer in, voor alle sites tegelijk. Een cookiemelding
