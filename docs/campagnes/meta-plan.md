@@ -2,6 +2,73 @@
 
 *Versie 12 december 2026 · status: concept, nog niets live gezet*
 
+## Opzet voor alle sites (besluit 12 december 2026)
+
+Dit gaat voor alles hieronder. De oudere delen van dit plan (golven op
+vacatures, spoor voor werkzoekenden) zijn vervangen.
+
+**Welke sites:** in /beheer staan **328 sites** met samen **127.331 bedrijven**
+(vooral geïmporteerd, ruim 126.000 nog niet geverifieerd). Dat aantal per site
+is de markt voor de onboarding, dus daarop selecteren we, niet op inwoners of
+vacatures.
+
+| Selectie | Aandeel van alle bedrijven | Kleinste site in de selectie |
+|----------|---------------------------|------------------------------|
+| Top 50 | 49% | 575 bedrijven |
+| Top 100 | 67% | 354 |
+| **Top 200 (advies)** | **88%** | **185** |
+| Alle 328 | 100% | 0 |
+
+**Advies: de 200 sites met de meeste bedrijven via Meta.** De laatste 128
+sites hebben samen 15.730 bedrijven (12%), meestal minder dan 185 per site.
+Daar is een advertentieset van € 1,50 per dag binnen een paar dagen
+verzadigd, en het geld levert per euro het minst op. Die sites onboarden we via
+de uitnodigingsmail uit het beheer, zonder advertentiebudget.
+
+**Golven:** 4 golven van 50 sites, de grootste eerst. Golf 1 heeft al de helft
+van alle bedrijven.
+
+| Golf | Sites (rang) | Bedrijven | Per dag | Per 4 weken |
+|------|--------------|-----------|---------|-------------|
+| 1 | 1 – 50 | 62.928 | € 196,00 | € 5.488 |
+| 2 | 51 – 100 | 22.116 | € 109,00 | € 3.052 |
+| 3 | 101 – 150 | 15.325 | € 89,50 | € 2.506 |
+| 4 | 151 – 200 | 11.232 | € 75,00 | € 2.100 |
+| **Totaal** | **200** | **111.601** | | **€ 13.146** |
+
+**Dagbudget per site, naar aantal bedrijven:** tot 300 € 1,50 · 300 – 499 € 2
+· 500 – 999 € 3 · 1.000 – 3.999 € 5 · vanaf 4.000 € 10 (Amsterdam,
+Rotterdam).
+
+De volledige lijst staat in [`meta-opzet-alle-sites.csv`](meta-opzet-alle-sites.csv):
+per site rang, bedrijven in het beheer, zichtbare bedrijven, vacatures,
+inwoners, golf, dagbudget, naam van de advertentieset en link met UTM-codes.
+
+**Branding van de advertenties:** zoals de lokale sites. Het schildlogo en de
+huiskleur van de gemeente (veld merkkleur in het beheer), Plus Jakarta Sans en
+de headerfoto van de site, 55% donker. Heel NL Werkt is de afzender
+(paginanaam, "Een initiatief van Heel NL Werkt"). Lichte huiskleuren, zoals
+Teylingen (#d7cb00), krijgen donkere tekst op de knop.
+
+**Gevonden bij het controleren:**
+- Alle sites delen één Google Tag Manager-container (GTM-5P87RPF5). De
+  Meta-pixel kan daar één keer in, voor alle sites tegelijk. Een cookiemelding
+  is wel nodig.
+- 10 domeinen op heelnlwerkt.nl/kaart werken niet (bijvoorbeeld
+  heelleidenwerkt.nl, heelhelmondwerkt.nl, heelgoeswerkt.nl). Ze staan ook niet
+  in het beheer. heelboxmeerwerkt.nl staat wel in het beheer, maar niet op de
+  kaart.
+- De homepage van Heel Amsterdam Werkt zegt "plaats gratis je vacature", de
+  pakketpagina zegt "vanaf € 59 per maand". De advertenties beloven daarom
+  alleen "stages altijd gratis" en "pakketten vanaf € 59".
+- Het logo van Heel NL Werkt lijkt sterk op het Rijkswapen met lint. Laat
+  beoordelen of dat als profielfoto in advertenties kan.
+- Geen gemeentelogo's in advertenties zonder toestemming van die gemeente.
+- De uitnodigingsmails in het beheer kunnen samen met Meta werken: wie een
+  uitnodiging kreeg, ziet daarna de advertentie. Een lijst met e-mailadressen
+  uploaden naar Meta mag alleen met een geldige grondslag onder de AVG. Laat
+  dat eerst toetsen.
+
 ## Update: eerst alleen werkgevers
 
 Besluit van 12 december 2026: we beginnen **alleen met het werkgeversspoor**.
@@ -20,10 +87,7 @@ Het spoor voor werkzoekenden komt later. Dit gaat voor de rest van dit plan.
   wel een baan aanbiedt, hoort hij in de categorie Werkgelegenheid. Keurt Meta
   hem toch af of zet Meta hem in die categorie, dan passen we de categorie aan.
   We gaan dan niet sleutelen aan de tekst om er alsnog onderuit te komen.
-- **Budget per gemeente (alleen werkgevers):** S € 1,50 · M € 2 · L € 3 ·
-  XL € 5 per dag. Golf 1 (41 gemeenten): € 99,50 per dag, € 2.786 per 4 weken.
-  Alle 4 golven samen: **± € 18.500**. De kolom `dagbudget_werkgevers_eur` in
-  de lijst is bijgewerkt.
+- **Budget:** zie "Opzet voor alle sites" hierboven.
 - **Facebook-pagina Heel NL Werkt** moet nog gemaakt worden.
 - Het campagnebord met de instellingen, golf 1 en voorbeeldadvertenties
   (Heel Amsterdam Werkt) staat als ontwerp in Claude.
@@ -175,7 +239,7 @@ slechte eerste indruk op.
 2 weken. Dan kost een volledige ronde ongeveer **€ 8.300**. Minder bereik per
 gemeente, en meer sets die niet uit de leerfase komen.
 
-De volledige lijst staat in [`meta-gemeenten.csv`](meta-gemeenten.csv): per
+De oude lijst `meta-gemeenten.csv` is vervangen door [`meta-opzet-alle-sites.csv`](meta-opzet-alle-sites.csv): per
 gemeente de golf, inwoners, bedrijven, vacatures, klasse, dagbudgetten, namen
 van de advertentiesets en de links met UTM-codes. Die kun je gebruiken als basis
 voor bulkimport in Advertentiebeheer.
