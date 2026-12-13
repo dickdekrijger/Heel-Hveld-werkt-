@@ -180,7 +180,7 @@ function carouselB(s) {
   cards.push(page(540, 540, `${photo(s)}${cardTop(s, 1, true, false)}
 <div data-fit style="position:absolute;left:33px;right:33px;bottom:33px;display:flex;flex-direction:column;gap:14px;color:#fff">
 <p style="margin:0;font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${eyebrow(K)}">Heel ${n} Werkt</p>
-<p data-shrink style="margin:0;font-size:45px;line-height:1.05;font-weight:800">${s.bedrijven.length ? `Deze werkgevers uit ${n} doen al mee.` : `Wie wordt de eerste werkgever uit ${n}?`}</p>
+<p data-shrink style="margin:0;font-size:45px;line-height:1.05;font-weight:800">${s.bedrijven.length > 1 ? `Deze werkgevers uit ${n} doen al mee.` : s.bedrijven.length ? `Deze werkgever uit ${n} doet al mee.` : `Wie wordt de eerste werkgever uit ${n}?`}</p>
 ${s.bedrijven.length ? logoRow(s.bedrijven, false) : ''}
 <p style="margin:0;font-size:22px;font-weight:700">${s.bedrijven.length ? 'Swipe en kijk wie →' : 'Swipe en doe mee →'}</p></div>`));
   // Minder dan 3 deelnemers: de lege plekken worden een uitnodiging ("Jouw bedrijf hier?").

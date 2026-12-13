@@ -46,11 +46,12 @@ per site rang, bedrijven in het beheer, zichtbare bedrijven, vacatures,
 inwoners, golf, dagbudget, naam van de advertentieset en link met UTM-codes.
 
 **Alle campagnes staan klaar (13 december 2026).** Met `tools/meta-campagnes`
-zijn voor alle 328 sites de advertenties gemaakt: 4.498 beelden en 1.818
+zijn voor alle 328 sites de advertenties gemaakt: 5.248 beelden en 1.968
 advertenties in 5 campagnes (een per golf) en 328 advertentiesets (een per site).
 Per site: lokaal, gratis, geen fee en platform (feed 4:5, lokaal en platform ook
-als story 9:16), carrousel A en, bij minstens 3 deelnemende werkgevers (178
-sites), carrousel B. Het overzicht per advertentie staat in
+als story 9:16), carrousel A en carrousel B. Bij minder dan 3 deelnemende
+werkgevers worden de lege plekken in carrousel B een kaart "Jouw bedrijf hier?";
+zonder deelnemers begint hij met "Wie wordt de eerste werkgever uit {Gemeente}?". Het overzicht per advertentie staat in
 [`meta-campagnes-alle-sites.csv`](meta-campagnes-alle-sites.csv); de structuur voor de API in
 `tools/meta-campagnes/data/campagnes.json`. Alles wordt aangemaakt op
 **gepauzeerd** zodra de pagina Heel NL Werkt en het advertentieaccount er zijn.
@@ -79,7 +80,7 @@ Hardinxveld Werkt (sep – nov 2026):**
   staat misschien al klaar" (wit), 4 "Wat je krijgt" (huiskleur, met vinkjes),
   5 logo met "Doe mee met je eigen werkplatform", pakketprijs en "Samen aan de
   slag".
-- *B. Welkom-reeks:* 1 "Deze bedrijven uit {Gemeente} doen al mee", 2 – 4
+- *B. Welkom-reeks (alle sites):* 1 "Deze bedrijven uit {Gemeente} doen al mee", 2 – 4
   "Welkom, {bedrijf}!" met de stadsfoto en het logo van het bedrijf, 5
   "Werkgever in {Gemeente}? Doe ook mee". De logo's komen van de homepage van
   de site (deelnemende werkgevers), dus per gemeente automatisch te vullen.

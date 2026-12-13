@@ -20,7 +20,8 @@ python3 scrape-sites.py ../../docs/campagnes/meta-opzet-alle-sites.csv data/site
 # 3. Alle advertentiebeelden maken (JPEG, 1080 px breed) in output/golf-N/<domein>/.
 node render.cjs                      # alle sites, ongeveer een kwartier
 node render.cjs --golf 1             # alleen golf 1
-node render.cjs --site heelamsterdamwerkt.nl
+node render.cjs --site heelamsterdamwerkt.nl,heelgorinchemwerkt.nl
+node render.cjs --alleen-b --site …   # alleen carrousel B opnieuw
 
 # 4. Campagnestructuur: data/campagnes.json (voor de API) en een overzicht per advertentie
 #    in docs/campagnes/meta-campagnes-alle-sites.csv.
@@ -40,7 +41,7 @@ python3 build-campaigns.py
 | `feed-platform.jpg` | 4:5 | Logo Heel {Gemeente} Werkt groot, "Samen aan de slag" |
 | `story-platform.jpg` | 9:16 | Story-versie van platform |
 | `carrousel-a-1..5.jpg` | 1:1 | Waarom meedoen, met logo's van deelnemende werkgevers |
-| `carrousel-b-1..5.jpg` | 1:1 | Welkom-reeks, alleen bij minstens 3 deelnemende werkgevers |
+| `carrousel-b-1..5.jpg` | 1:1 | Welkom-reeks; lege plekken worden "Jouw bedrijf hier?" |
 
 ## Regels in de sjablonen
 
