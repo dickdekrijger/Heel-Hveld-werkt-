@@ -26,6 +26,7 @@
                 <li><a href="{{ route('packages') }}" class="hover:text-white">Voor werkgevers</a></li>
                 <li><a href="{{ route('about') }}" class="hover:text-white">Over ons</a></li>
                 <li><a href="{{ route('privacy') }}" class="hover:text-white">Privacy</a></li>
+                <li><button type="button" data-open-cookie-consent class="hover:text-white">Cookie-instellingen</button></li>
             </ul>
         </div>
         <div>

@@ -23,6 +23,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [ResolveSite::class]);
 
+        // De cookiekeuze en de Meta-cookies worden door JavaScript gezet en dus niet versleuteld.
+        $middleware->encryptCookies(except: ['hhw_consent', '_fbp', '_fbc']);
+
         // Scope eerst, zodat route model binding al per site filtert.
         $middleware->prependToPriorityList(SubstituteBindings::class, ScopeToSite::class);
         $middleware->prependToPriorityList(SubstituteBindings::class, ResolveSite::class);
