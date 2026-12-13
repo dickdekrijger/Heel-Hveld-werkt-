@@ -16,17 +16,17 @@ vacatures.
 |----------|---------------------------|------------------------------|
 | Top 50 | 49% | 575 bedrijven |
 | Top 100 | 67% | 354 |
-| **Top 200 (advies)** | **88%** | **185** |
-| Alle 328 | 100% | 0 |
+| Top 200 | 88% | 185 |
+| **Alle 328 (besluit 13 december)** | **100%** | **0** |
 
-**Advies: de 200 sites met de meeste bedrijven via Meta.** De laatste 128
-sites hebben samen 15.730 bedrijven (12%), meestal minder dan 185 per site.
-Daar is een advertentieset van € 1,50 per dag binnen een paar dagen
-verzadigd, en het geld levert per euro het minst op. Die sites onboarden we via
-de uitnodigingsmail uit het beheer, zonder advertentiebudget.
+**Besluit: alle sites krijgen een campagne.** De 128 kleinste sites (samen
+15.730 bedrijven, 12%) komen in golf 5, met het minimum van € 1 per dag. Houd
+daar de frequentie in de gaten: bij een kleine gemeente ziet na een paar dagen
+vaak steeds dezelfde groep de advertentie. Stijgt de frequentie boven 3 per
+week, zet de advertentieset dan stil en laat de uitnodigingsmail het werk doen.
 
-**Golven:** 4 golven van 50 sites, de grootste eerst. Golf 1 heeft al de helft
-van alle bedrijven.
+**Golven:** 5 golven, de grootste sites eerst. Golf 1 heeft al de helft van
+alle bedrijven.
 
 | Golf | Sites (rang) | Bedrijven | Per dag | Per 4 weken |
 |------|--------------|-----------|---------|-------------|
@@ -34,9 +34,10 @@ van alle bedrijven.
 | 2 | 51 – 100 | 22.116 | € 109,00 | € 3.052 |
 | 3 | 101 – 150 | 15.325 | € 89,50 | € 2.506 |
 | 4 | 151 – 200 | 11.232 | € 75,00 | € 2.100 |
-| **Totaal** | **200** | **111.601** | | **€ 13.146** |
+| 5 | 201 – 328 | 15.730 | € 128,00 | € 3.584 |
+| **Totaal** | **328** | **127.331** | | **€ 16.730** |
 
-**Dagbudget per site, naar aantal bedrijven:** tot 300 € 1,50 · 300 – 499 € 2
+**Dagbudget per site, naar aantal bedrijven:** tot 185 € 1 · 185 – 299 € 1,50 · 300 – 499 € 2
 · 500 – 999 € 3 · 1.000 – 3.999 € 5 · vanaf 4.000 € 10 (Amsterdam,
 Rotterdam).
 
