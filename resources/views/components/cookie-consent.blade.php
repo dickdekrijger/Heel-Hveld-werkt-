@@ -1,6 +1,6 @@
 {{-- Cookiemelding. Verschijnt tot de bezoeker kiest; via "Cookie-instellingen" in de footer weer te openen. --}}
 @php($chosen = app(\App\Support\MetaPixel::class)->consentChosen())
-<section id="cookie-consent" role="region" aria-labelledby="cookie-consent-title" @if ($chosen) hidden @endif
+<section id="cookie-consent" role="region" aria-labelledby="cookie-consent-title"{{ $chosen ? " hidden" : "" }}
     class="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4">
     <div class="card mx-auto max-w-3xl p-5 shadow-lg sm:p-6">
         <h2 id="cookie-consent-title" class="text-base font-bold text-ink-900">Cookies op {{ $site->name }}</h2>

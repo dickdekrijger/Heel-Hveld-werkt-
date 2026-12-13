@@ -43,7 +43,7 @@ class MetaPixelTest extends TestCase
     public function test_banner_shows_until_a_choice_is_made(): void
     {
         $this->get('/')->assertOk()->assertSee('id="cookie-consent" role="region"', false)
-            ->assertDontSee('id="cookie-consent" role="region" aria-labelledby="cookie-consent-title" hidden', false);
+            ->assertDontSee('aria-labelledby="cookie-consent-title" hidden', false);
 
         $this->withConsent('necessary')->get('/')->assertOk()
             ->assertSee('aria-labelledby="cookie-consent-title" hidden', false);
@@ -53,11 +53,11 @@ class MetaPixelTest extends TestCase
     {
         $this->get('/')->assertOk()
             ->assertSee("gtag('consent', 'default'", false)
-            ->assertDontSee('window.hhwLoadPixel();', false);
+            ->assertDontSee('window.hhwLoadPixel(); // toestemming gegeven', false);
 
         $this->withConsent()->get('/')->assertOk()
-            ->assertSee("gtag('consent', 'update'", false)
-            ->assertSee('window.hhwLoadPixel();', false)
+            ->assertSee("gtag('consent', 'update', { ad_storage: 'granted'", false)
+            ->assertSee('window.hhwLoadPixel(); // toestemming gegeven', false)
             ->assertSee('123456789');
     }
 

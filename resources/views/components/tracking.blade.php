@@ -24,7 +24,7 @@
         c.events = [];
     };
     @if ($consent)
-        window.hhwLoadPixel();
+        window.hhwLoadPixel(); // toestemming gegeven
     @endif
 </script>
 @if ($gtm)
