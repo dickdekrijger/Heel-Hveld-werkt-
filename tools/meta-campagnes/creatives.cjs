@@ -180,10 +180,25 @@ function carouselB(s) {
   cards.push(page(540, 540, `${photo(s)}${cardTop(s, 1, true, false)}
 <div data-fit style="position:absolute;left:33px;right:33px;bottom:33px;display:flex;flex-direction:column;gap:14px;color:#fff">
 <p style="margin:0;font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${eyebrow(K)}">Heel ${n} Werkt</p>
-<p data-shrink style="margin:0;font-size:45px;line-height:1.05;font-weight:800">Deze werkgevers uit ${n} doen al mee.</p>
-${logoRow(s.bedrijven, false)}
-<p style="margin:0;font-size:22px;font-weight:700">Swipe en kijk wie →</p></div>`));
-  s.bedrijven.slice(0, 3).forEach((c, i) => {
+<p data-shrink style="margin:0;font-size:45px;line-height:1.05;font-weight:800">${s.bedrijven.length ? `Deze werkgevers uit ${n} doen al mee.` : `Wie wordt de eerste werkgever uit ${n}?`}</p>
+${s.bedrijven.length ? logoRow(s.bedrijven, false) : ''}
+<p style="margin:0;font-size:22px;font-weight:700">${s.bedrijven.length ? 'Swipe en kijk wie →' : 'Swipe en doe mee →'}</p></div>`));
+  // Minder dan 3 deelnemers: de lege plekken worden een uitnodiging ("Jouw bedrijf hier?").
+  const slots = [...s.bedrijven.slice(0, 3)];
+  while (slots.length < 3) slots.push(null);
+  slots.forEach((c, i) => {
+    if (!c) {
+      cards.push(page(540, 540, `<div style="position:absolute;inset:0;background:#fff;border:1px solid #e5e3df"></div>
+<img src="${s.foto}" alt="" style="position:absolute;left:0;top:0;width:540px;height:255px;object-fit:cover"><div style="position:absolute;left:0;top:0;width:540px;height:255px;background:rgba(17,17,17,.35)"></div>
+<div style="position:absolute;right:27px;top:27px;background:rgba(255,255,255,.9);color:#57534e;font-size:17px;font-weight:700;padding:6px 13px;border-radius:999px">${i + 2}/5</div>
+<div style="position:absolute;left:50%;top:168px;transform:translateX(-50%);width:255px;height:144px;background:#fff;border:3px dashed ${T === '#ffffff' ? K : '#a8a29e'};border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding:15px;font-size:22px;font-weight:800;color:${T === '#ffffff' ? K : '#57534e'}">Jouw logo hier</div>
+<div style="position:absolute;left:33px;right:33px;top:333px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center">
+<p style="margin:0;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${T === '#ffffff' ? K : '#1a1a1a'}">Nog een plek vrij</p>
+<p data-shrink style="margin:0;font-size:33px;line-height:1.1;font-weight:800;color:#1a1a1a">Jouw bedrijf hier?</p>
+<p style="margin:0;font-size:18px;line-height:1.4;color:#44403c">Meld je aan en doe mee met het werkplatform van ${n}.</p></div>
+<div style="position:absolute;left:0;top:0;bottom:0;width:9px;background:${K}"></div>`));
+      return;
+    }
     cards.push(page(540, 540, `<div style="position:absolute;inset:0;background:#fff;border:1px solid #e5e3df"></div>
 <img src="${s.foto}" alt="" style="position:absolute;left:0;top:0;width:540px;height:255px;object-fit:cover"><div style="position:absolute;left:0;top:0;width:540px;height:255px;background:rgba(17,17,17,.35)"></div>
 <div style="position:absolute;right:27px;top:27px;background:rgba(255,255,255,.9);color:#57534e;font-size:17px;font-weight:700;padding:6px 13px;border-radius:999px">${i + 2}/5</div>
@@ -218,10 +233,12 @@ function copy(s) {
       body: `Ontdek het werkplatform van ${n} en help mee om lokaal talent te behouden voor bedrijven uit ${n}.\n✔ Alleen lokale werkgevers\n✔ Eigen bedrijfspagina\n✔ Stages en vrijwilligerswerk altijd gratis`,
       cards: [`Het werkplatform van ${n}`, 'Werven om de hoek', 'Claim je bedrijfspagina', 'Alleen lokale werkgevers', 'Meld je bedrijf aan'],
     },
-    carrouselB: namen.length >= 3 ? {
-      body: `${lijst} gingen je voor op Heel ${n} Werkt.\nBen je zelf werkgever in ${n} en wil je ook meedoen? Je bedrijfspagina staat misschien al klaar.\nEen initiatief van Heel NL Werkt en lokale ondernemers.`,
-      cards: ['Zij doen al mee', ...namen.map((x) => `Welkom, ${x}!`), 'Doe ook mee'],
-    } : null,
+    carrouselB: {
+      body: namen.length
+        ? `${lijst} ${namen.length > 1 ? 'gingen' : 'ging'} je voor op Heel ${n} Werkt.\nBen je zelf werkgever in ${n} en wil je ook meedoen? Je bedrijfspagina staat misschien al klaar.\nEen initiatief van Heel NL Werkt en lokale ondernemers.`
+        : `Wie wordt de eerste werkgever op Heel ${n} Werkt? Het werkplatform van ${n} staat klaar, nu de bedrijven nog.\nJe bedrijfspagina staat misschien al klaar.\nEen initiatief van Heel NL Werkt en lokale ondernemers.`,
+      cards: [namen.length ? 'Zij doen al mee' : 'Wie wordt de eerste?', ...[0, 1, 2].map((i) => (namen[i] ? `Welkom, ${namen[i]}!` : 'Jouw bedrijf hier?')), 'Doe ook mee'],
+    },
   };
 }
 

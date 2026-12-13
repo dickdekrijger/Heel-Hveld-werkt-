@@ -8,6 +8,7 @@ const C = require('./creatives.cjs');
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const OUT = opt('--out', path.join(__dirname, 'output'));
+const onlyB = args.includes('--alleen-b');
 const golfFilter = opt('--golf');
 const siteFilter = opt('--site');
 
@@ -51,7 +52,9 @@ async function shot(page, html, file, w, h) {
 (async () => {
   let sites = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/sites.json'), 'utf8'));
   if (golfFilter) sites = sites.filter((s) => String(s.golf) === golfFilter);
-  if (siteFilter) sites = sites.filter((s) => s.domein === siteFilter);
+  if (siteFilter) sites = sites.filter((s) => siteFilter.split(',').includes(s.domein));
+  const mfPath = path.join(OUT, 'manifest.json');
+  const prevManifest = fs.existsSync(mfPath) ? JSON.parse(fs.readFileSync(mfPath, 'utf8')) : [];
   const browser = await chromium.launch();
   const manifest = [];
   const queue = [...sites];
@@ -69,7 +72,9 @@ async function shot(page, html, file, w, h) {
         bedrijven: (r.bedrijven || []).filter((c) => !EXCLUDE.some((x) => c.url.includes(x))),
       };
       const dir = path.join(OUT, `golf-${r.golf}`, r.domein);
-      const files = {}; const warnings = [];
+      // Met --alleen-b blijven de andere beelden van een eerdere run staan.
+      const before = onlyB ? (prevManifest.find((m) => m.domein === r.domein) || {}).files || {} : {};
+      const files = { ...before }; const warnings = [];
       const add = async (key, html, w, h) => {
         const f = path.join(dir, key + '.jpg');
         const wn = await shot(page, html, f, w, h);
@@ -77,13 +82,15 @@ async function shot(page, html, file, w, h) {
         wn.forEach((x) => warnings.push(`${key}: ${x}`));
       };
       try {
+        if (!onlyB) {
         for (const k of ['lokaal', 'gratis', 'geenfee']) await add(`feed-${k}`, C.concept(s, k), 540, 675);
         await add('story-lokaal', C.concept(s, 'lokaal', true), 540, 960);
         await add('feed-platform', C.platform(s), 540, 675);
         await add('story-platform', C.platform(s, true), 540, 960);
         const A = C.carouselA(s);
         for (let i = 0; i < A.length; i++) await add(`carrousel-a-${i + 1}`, A[i], 540, 540);
-        if (s.bedrijven.length >= 3) {
+        }
+        {
           const B = C.carouselB(s);
           for (let i = 0; i < B.length; i++) await add(`carrousel-b-${i + 1}`, B[i], 540, 540);
         }
