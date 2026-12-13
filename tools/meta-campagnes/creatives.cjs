@@ -133,7 +133,8 @@ function brandBtn(s, text) {
 
 function carouselA(s) {
   const n = esc(s.naam), K = s.kleur, T = s.ink;
-  const url = `<span style="font-size:15px;font-weight:600;color:${T === '#ffffff' ? 'rgba(255,255,255,.85)' : '#1a1a1a'}">${esc(s.domein)}</span>`;
+  // Lange domeinnamen passen niet naast de knop: dan laten we het webadres weg.
+  const url = s.domein.length > 26 ? '' : `<span style="font-size:15px;font-weight:600;color:${T === '#ffffff' ? 'rgba(255,255,255,.85)' : '#1a1a1a'}">${esc(s.domein)}</span>`;
   const sub = T === '#ffffff' ? 'rgba(255,255,255,.92)' : '#1a1a1a';
   const cards = [];
   cards.push(page(540, 540, `<div style="position:absolute;inset:0;background:${K}"></div>${cardTop(s, 1)}
@@ -199,7 +200,7 @@ ${logoRow(s.bedrijven, false)}
 <div data-fit style="display:flex;flex-direction:column;gap:16px">
 <p data-shrink style="margin:0;font-size:42px;line-height:1.06;font-weight:800">Werkgever in ${n}? Doe ook mee.</p>
 <p style="margin:0;font-size:20px;line-height:1.4;color:${T === '#ffffff' ? 'rgba(255,255,255,.92)' : '#1a1a1a'}">Je bedrijfspagina staat misschien al klaar. Je hoeft alleen nog een pakket te kiezen.</p>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">${blackBtn('Meld je bedrijf aan')}<span style="font-size:15px;font-weight:600">${esc(s.domein)}</span></div></div></div>`));
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">${blackBtn('Meld je bedrijf aan')}${s.domein.length > 26 ? '' : `<span style="font-size:15px;font-weight:600">${esc(s.domein)}</span>`}</div></div></div>`));
   return cards;
 }
 

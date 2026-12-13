@@ -45,6 +45,18 @@ De volledige lijst staat in [`meta-opzet-alle-sites.csv`](meta-opzet-alle-sites.
 per site rang, bedrijven in het beheer, zichtbare bedrijven, vacatures,
 inwoners, golf, dagbudget, naam van de advertentieset en link met UTM-codes.
 
+**Alle campagnes staan klaar (13 december 2026).** Met `tools/meta-campagnes`
+zijn voor alle 328 sites de advertenties gemaakt: 4.498 beelden en 1.818
+advertenties in 5 campagnes (een per golf) en 328 advertentiesets (een per site).
+Per site: lokaal, gratis, geen fee en platform (feed 4:5, lokaal en platform ook
+als story 9:16), carrousel A en, bij minstens 3 deelnemende werkgevers (178
+sites), carrousel B. Het overzicht per advertentie staat in
+[`meta-campagnes-alle-sites.csv`](meta-campagnes-alle-sites.csv); de structuur voor de API in
+`tools/meta-campagnes/data/campagnes.json`. Alles wordt aangemaakt op
+**gepauzeerd** zodra de pagina Heel NL Werkt en het advertentieaccount er zijn.
+Locatie per site: het midden van de gemeente (PDOK) met een straal van 5 km
+(< 30.000 inwoners), 7 km (< 80.000), 10 km (< 200.000) of 15 km **[aanname]**.
+
 **Branding van de advertenties:** zoals de lokale sites. Het schildlogo en de
 huiskleur van de gemeente (veld merkkleur in het beheer), Plus Jakarta Sans en
 de headerfoto van de site, 55% donker. Heel NL Werkt is de afzender
