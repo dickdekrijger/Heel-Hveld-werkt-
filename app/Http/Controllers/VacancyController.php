@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Vacancy;
+use App\Support\MetaPixel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -24,6 +25,7 @@ class VacancyController extends Controller
 
         if ($vacancy->isLive() && ! $isOwner) {
             $vacancy->increment('views');
+            app(MetaPixel::class)->track('ViewContent', ['content_ids' => [(string) $vacancy->id], 'content_type' => 'vacature']);
         }
 
         return view('vacancies.show', [

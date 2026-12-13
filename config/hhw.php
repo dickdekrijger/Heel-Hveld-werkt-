@@ -21,6 +21,18 @@ return [
 
     'gtm_id' => env('GTM_ID'),
 
+    // Meta-pixel en Conversions API. Eén pixel voor alle sites; de site gaat mee als parameter.
+    // Zonder pixel-ID laadt er niets; zonder token gaan er geen server-events naar Meta.
+    'meta' => [
+        'pixel_id' => env('META_PIXEL_ID'),
+        'capi_token' => env('META_CAPI_TOKEN'),
+        'test_event_code' => env('META_TEST_EVENT_CODE'),
+        'graph_version' => env('META_GRAPH_VERSION', 'v24.0'),
+    ],
+
+    // Naam van de cookie met de cookiekeuze: "all" (alles) of "necessary" (alleen noodzakelijk).
+    'consent_cookie' => 'hhw_consent',
+
     // Domein van de standaardsite (ook gebruikt voor localhost en onbekende domeinen).
     'default_domain' => env('HHW_DEFAULT_DOMAIN', 'heelhardinxveldwerkt.nl'),
 

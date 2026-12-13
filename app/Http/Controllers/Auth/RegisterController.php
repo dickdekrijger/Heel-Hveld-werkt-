@@ -6,6 +6,7 @@ use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Models\Site;
 use App\Models\User;
+use App\Support\MetaPixel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -42,6 +43,8 @@ class RegisterController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+
+        app(MetaPixel::class)->track('CompleteRegistration', ['content_name' => 'werkzoekende'], $user->email);
 
         return redirect()->intended(route('account.dashboard'))
             ->with('status', 'Welkom bij '.Site::current()->name.', '.$user->firstName().'!');

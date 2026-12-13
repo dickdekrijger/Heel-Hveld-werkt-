@@ -6,6 +6,7 @@ use App\Models\Application;
 use App\Models\Vacancy;
 use App\Notifications\ApplicationReceived;
 use App\Notifications\NewApplication;
+use App\Support\MetaPixel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
@@ -78,6 +79,8 @@ class ApplicationController extends Controller
 
         $this->notifyEmployer($application);
         Notification::route('mail', $application->email)->notify(new ApplicationReceived($application));
+
+        app(MetaPixel::class)->track('SubmitApplication', ['content_ids' => [(string) $vacancy->id], 'content_type' => 'vacature'], $application->email);
 
         return redirect()->route('vacancies.show', $vacancy)
             ->with('status', 'Je sollicitatie is verstuurd! '.$vacancy->company->name.' neemt zelf contact met je op.');

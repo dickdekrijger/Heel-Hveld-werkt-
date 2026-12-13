@@ -11,6 +11,7 @@ use App\Models\Company;
 use App\Models\Site;
 use App\Models\User;
 use App\Services\CompanyCrm;
+use App\Support\MetaPixel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -69,6 +70,12 @@ class EmployerRegistrationController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+
+        // Het belangrijkste meetpunt van de werkgeverscampagnes.
+        app(MetaPixel::class)->track('CompleteRegistration', [
+            'content_name' => 'werkgever',
+            'content_category' => filled($data['package'] ?? null) ? 'met pakket' : 'zonder pakket',
+        ], $data['email']);
 
         return redirect()->route('employer.dashboard')
             ->with('status', 'Je bedrijfsaccount is aangemaakt. Vul je bedrijfspagina aan en zet je eerste vacature klaar.');
